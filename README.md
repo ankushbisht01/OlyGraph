@@ -109,6 +109,9 @@ all 12 competency questions answerable. Sanity-checked vs reality (USA leads gol
 
 ## Deployment (publish for others to query)
 
+**Live:** ontology → https://olympic-data-knowledge-graph.vercel.app ·
+KG SPARQL → https://ankush0106-olympic-kg-sparql.hf.space/olympics/sparql
+
 All free and **no credit card** (HF Spaces/Datasets, Vercel):
 
 - **Ontology → static site** (`docs/`, regenerate with `python src/build_ontology_docs.py`):
