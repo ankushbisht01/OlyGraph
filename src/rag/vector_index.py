@@ -1,26 +1,27 @@
 #!/usr/bin/env python3
-"""TF-IDF vector index over verbalized OlyGraph facts (free, no GPU/torch) for the VectorRAG baseline.
+"""Vector index over verbalized OlyGraph facts for the VectorRAG baseline.
 
-Streams data/rdf/olympics.nt once, turns it into natural-language "fact sentences"
-(one per participation + one bio per athlete), TF-IDF-vectorizes them, and persists the index to
-rag_index/. This is the classic *unstructured* RAG baseline to contrast with the KG methods.
+Streams data/rdf/olympics.nt once into natural-language "fact sentences" (one per participation,
+one bio per athlete, one per Games), then indexes them with a pluggable backend:
 
-Build:  ./.venv/bin/python src/rag/vector_index.py            # full
-        ./.venv/bin/python src/rag/vector_index.py --limit 50000
+  * dense  — sentence embeddings (default; CPU-friendly ONNX via fastembed, else sentence-transformers
+             or model2vec). The canonical *semantic* vector-RAG baseline.
+  * tfidf  — TF-IDF (no extra deps; sparse lexical retrieval). Fallback / lexical ablation.
+
+Build:  ./.venv/bin/python src/rag/vector_index.py                 # auto (dense if available)
+        ./.venv/bin/python src/rag/vector_index.py --backend tfidf
+        ./.venv/bin/python src/rag/vector_index.py --backend dense --limit 50000
 """
 from __future__ import annotations
 
 import argparse
+import json
 import pickle
 import re
 import sys
 from pathlib import Path
 
 import numpy as np
-from scipy import sparse
-from scipy.sparse import save_npz, load_npz
-from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.metrics.pairwise import linear_kernel
 
 ROOT = Path(__file__).resolve().parents[2]
 NT = ROOT / "data" / "rdf" / "olympics.nt"
@@ -34,7 +35,6 @@ MEDAL_WORD = {"GoldMedal": "won the gold medal in", "SilverMedal": "won the silv
 
 
 def _obj(tok: str) -> tuple[str, bool]:
-    """Return (value, is_uri)."""
     if tok.startswith("<") and tok.endswith(">"):
         return tok[1:-1], True
     m = re.match(r'"(.*)"', tok)
@@ -45,15 +45,9 @@ def _local(uri: str) -> str:
     return uri.split("#")[-1].split("/")[-1]
 
 
-def build(limit: int | None) -> None:
-    label: dict[str, str] = {}
-    year: dict[str, str] = {}
-    season: dict[str, str] = {}
-    ev_sport: dict[str, str] = {}
-    host_city: dict[str, str] = {}
-    city_country: dict[str, str] = {}
-    parts: dict[str, dict] = {}
-    bios: dict[str, dict] = {}
+def build_documents(limit: int | None) -> list[str]:
+    label, year, season, ev_sport = {}, {}, {}, {}
+    host_city, city_country, parts, bios = {}, {}, {}, {}
 
     print(f"streaming {NT.name} ...", flush=True)
     with NT.open(encoding="utf-8", errors="replace") as fh:
@@ -62,7 +56,7 @@ def build(limit: int | None) -> None:
             if not m:
                 continue
             s, p, otok = m.group(1), m.group(2), m.group(3)
-            o, is_uri = _obj(otok)
+            o, _ = _obj(otok)
             if p == LABEL:
                 label[s] = o
             elif p == DCT_DESC:
@@ -81,7 +75,6 @@ def build(limit: int | None) -> None:
                     bios.setdefault(s, {})[lp] = o
 
     docs: list[str] = []
-    # Games (host city) sentences — only 64, always included
     for g, city_uri in host_city.items():
         city = label.get(city_uri, "")
         country = label.get(city_country.get(city_uri, ""), "")
@@ -89,8 +82,7 @@ def build(limit: int | None) -> None:
         docs.append(f"The {year.get(g, '')} {season.get(g, '')} Olympic Games ({gl}) "
                     f"were hosted in {city}, {country}.".replace("  ", " "))
 
-    # participation fact sentences
-    for pid, d in parts.items():
+    for d in parts.values():
         ath = label.get(d.get("participationAthlete", ""), "An athlete")
         ev = label.get(d.get("participationEvent", ""), "an event")
         sport = label.get(ev_sport.get(d.get("participationEvent", ""), ""), "")
@@ -107,49 +99,153 @@ def build(limit: int | None) -> None:
             sent += f", representing {noc}"
         docs.append(sent + ".")
         if limit and len(docs) >= limit:
+            return docs
+
+    for aid, b in bios.items():
+        nm = label.get(aid)
+        if not nm:
+            continue
+        bits = [f"{nm} is an Olympic athlete"]
+        if b.get("sex"): bits.append(b["sex"].lower())
+        if b.get("birthDate"): bits.append(f"born {b['birthDate']}")
+        if b.get("heightCm"): bits.append(f"{b['heightCm']} cm")
+        if b.get("weightKg"): bits.append(f"{b['weightKg']} kg")
+        sent = ", ".join(bits) + "."
+        if b.get("desc"): sent += " " + b["desc"]
+        docs.append(sent)
+        if limit and len(docs) >= limit:
             break
-    # athlete bio sentences
-    if not limit or len(docs) < limit:
-        for aid, b in bios.items():
-            nm = label.get(aid)
-            if not nm:
-                continue
-            bits = [f"{nm} is an Olympic athlete"]
-            if b.get("sex"): bits.append(b["sex"].lower())
-            if b.get("birthDate"): bits.append(f"born {b['birthDate']}")
-            if b.get("heightCm"): bits.append(f"{b['heightCm']} cm")
-            if b.get("weightKg"): bits.append(f"{b['weightKg']} kg")
-            sent = ", ".join(bits) + "."
-            if b.get("desc"): sent += " " + b["desc"]
-            docs.append(sent)
-            if limit and len(docs) >= limit:
-                break
+    return docs
 
-    print(f"  {len(docs):,} fact documents; fitting TF-IDF ...", flush=True)
-    vec = TfidfVectorizer(min_df=2, sublinear_tf=True, max_features=200_000, stop_words="english")
-    matrix = vec.fit_transform(docs)
 
+# --------------------------------------------------------------------------- embedders
+def get_embedder():
+    """Return (encode_fn, name). encode_fn: list[str] -> np.ndarray(float32).
+
+    Prefers model2vec (static embeddings — extremely fast on CPU, scales to the full corpus for
+    free), then ONNX (fastembed/MiniLM) and finally sentence-transformers if a GPU is available.
+    Build and query must use the same model, so the order is deterministic.
+    """
+    try:
+        from model2vec import StaticModel
+        m = StaticModel.from_pretrained("minishlab/potion-base-8M")
+
+        def enc(texts):
+            return np.asarray(m.encode(list(texts)), dtype="float32")
+        return enc, "model2vec/potion-base-8M"
+    except Exception:
+        pass
+    try:
+        from fastembed import TextEmbedding
+        model = TextEmbedding("sentence-transformers/all-MiniLM-L6-v2")
+
+        def enc(texts):
+            return np.asarray(list(model.embed(list(texts))), dtype="float32")
+        return enc, "fastembed/all-MiniLM-L6-v2"
+    except Exception:
+        pass
+    try:
+        from sentence_transformers import SentenceTransformer
+        m = SentenceTransformer("all-MiniLM-L6-v2")
+
+        def enc(texts):
+            return m.encode(list(texts), batch_size=256, convert_to_numpy=True).astype("float32")
+        return enc, "sentence-transformers/all-MiniLM-L6-v2"
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError(
+            "No embedding backend installed. `pip install model2vec` (or fastembed / "
+            f"sentence-transformers), or build with --backend tfidf. ({e})")
+
+
+def _normalize(m: np.ndarray) -> np.ndarray:
+    n = np.linalg.norm(m, axis=1, keepdims=True)
+    n[n == 0] = 1.0
+    return m / n
+
+
+def _encode_all(enc, docs: list[str], batch: int = 4096) -> np.ndarray:
+    first = enc(docs[:1])
+    out = np.empty((len(docs), first.shape[1]), dtype="float32")
+    out[0] = first[0]
+    for i in range(1, len(docs), batch):
+        chunk = docs[i:i + batch]
+        out[i:i + len(chunk)] = enc(chunk)
+        print(f"  embedded {min(i + len(chunk), len(docs)):,}/{len(docs):,}", end="\r", flush=True)
+    print()
+    return out
+
+
+# --------------------------------------------------------------------------- build
+def build(backend: str, limit: int | None) -> None:
+    docs = build_documents(limit)
     DIR.mkdir(exist_ok=True)
-    save_npz(DIR / "matrix.npz", matrix)
-    (DIR / "vectorizer.pkl").write_bytes(pickle.dumps(vec))
     (DIR / "docs.txt").write_text("\n".join(d.replace("\n", " ") for d in docs), encoding="utf-8")
-    print(f"  saved index to {DIR.relative_to(ROOT)}/  (vocab={len(vec.vocabulary_):,})")
+
+    if backend == "auto":
+        backend = "tfidf"
+        try:
+            get_embedder(); backend = "dense"
+        except Exception:
+            print("  (no embedder available -> TF-IDF)")
+
+    if backend == "dense":
+        enc, name = get_embedder()
+        print(f"  {len(docs):,} docs; embedding with {name} ...", flush=True)
+        embs = _normalize(_encode_all(enc, docs))
+        np.save(DIR / "embeddings.npy", embs)
+        meta = {"backend": "dense", "model": name, "dim": int(embs.shape[1]), "n": len(docs)}
+    else:
+        from scipy.sparse import save_npz
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        print(f"  {len(docs):,} docs; fitting TF-IDF ...", flush=True)
+        vec = TfidfVectorizer(min_df=2, sublinear_tf=True, max_features=200_000, stop_words="english")
+        save_npz(DIR / "matrix.npz", vec.fit_transform(docs))
+        (DIR / "vectorizer.pkl").write_bytes(pickle.dumps(vec))
+        meta = {"backend": "tfidf", "model": "tfidf", "n": len(docs)}
+
+    (DIR / "meta.json").write_text(json.dumps(meta))
+    print(f"  saved {meta['backend']} index ({meta['model']}) to {DIR.relative_to(ROOT)}/")
 
 
+# --------------------------------------------------------------------------- query
 class VectorIndex:
-    def __init__(self, vec, matrix, docs):
-        self.vec, self.matrix, self.docs = vec, matrix, docs
+    def __init__(self, meta, docs):
+        self.meta, self.docs = meta, docs
 
     @classmethod
     def load(cls) -> "VectorIndex":
-        if not (DIR / "matrix.npz").exists():
+        if not (DIR / "meta.json").exists():
             raise RuntimeError("No vector index. Build it: python src/rag/vector_index.py")
-        vec = pickle.loads((DIR / "vectorizer.pkl").read_bytes())
-        matrix = load_npz(DIR / "matrix.npz")
+        meta = json.loads((DIR / "meta.json").read_text())
         docs = (DIR / "docs.txt").read_text(encoding="utf-8").split("\n")
-        return cls(vec, matrix, docs)
+        return (DenseIndex if meta["backend"] == "dense" else TfidfIndex)(meta, docs)
 
     def search(self, query: str, k: int = 8) -> list[str]:
+        raise NotImplementedError
+
+
+class DenseIndex(VectorIndex):
+    def __init__(self, meta, docs):
+        super().__init__(meta, docs)
+        self.embs = np.load(DIR / "embeddings.npy")
+        self.enc, _ = get_embedder()
+
+    def search(self, query: str, k: int = 8) -> list[str]:
+        q = _normalize(self.enc([query]))[0]
+        sims = self.embs @ q
+        top = np.argsort(-sims)[:k]
+        return [self.docs[i] for i in top if sims[i] > 0]
+
+
+class TfidfIndex(VectorIndex):
+    def __init__(self, meta, docs):
+        super().__init__(meta, docs)
+        from scipy.sparse import load_npz
+        self.vec = pickle.loads((DIR / "vectorizer.pkl").read_bytes())
+        self.matrix = load_npz(DIR / "matrix.npz")
+
+    def search(self, query: str, k: int = 8) -> list[str]:
+        from sklearn.metrics.pairwise import linear_kernel
         sims = linear_kernel(self.vec.transform([query]), self.matrix).ravel()
         top = np.argsort(-sims)[:k]
         return [self.docs[i] for i in top if sims[i] > 0]
@@ -157,6 +253,8 @@ class VectorIndex:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=None, help="cap number of documents")
-    build(ap.parse_args().limit)
+    ap.add_argument("--backend", choices=["auto", "dense", "tfidf"], default="auto")
+    ap.add_argument("--limit", type=int, default=None)
+    a = ap.parse_args()
+    build(a.backend, a.limit)
     sys.exit(0)

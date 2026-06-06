@@ -10,12 +10,15 @@ rapidfuzz>=3.9         # fuzzy name matching for entity linking to Wikidata
 python-dotenv>=1.0
 
 # --- RAG (Phase 3) ---
-anthropic>=0.40        # Claude models (claude-opus-4-8, claude-sonnet-4-6)
-sentence-transformers>=3.0   # embeddings for the vector-RAG baseline
-faiss-cpu>=1.8         # vector index for the vector-RAG baseline
+# LLM: no SDK needed — the client uses stdlib urllib (Groq/OpenAI/Anthropic). Default Groq (free).
+scikit-learn>=1.5      # TF-IDF fallback for vector-RAG
+model2vec>=0.3         # fast CPU static embeddings for dense vector-RAG (no torch); cosine via numpy
+# Optional, higher-quality embedders for vector-RAG (the code auto-detects whichever is installed):
+# fastembed>=0.3              # ONNX MiniLM, no torch (slower than model2vec on CPU)
+# sentence-transformers>=3.0  # best quality, but pulls torch (use with a GPU)
 
 # --- Notebooks / exploration ---
 jupyter>=1.0
 
-# NOTE: faiss-cpu / sentence-transformers may lag on very new Python versions.
-# Phase 0/1 (scaffolding + ontology) only require: rdflib, pyshacl, owlready2.
+# NOTE: torch/faiss may lack wheels on very new Python versions — hence model2vec (numpy) as default.
+# Phase 0/1 (scaffolding + ontology) only require: rdflib, pyshacl, owlrl.

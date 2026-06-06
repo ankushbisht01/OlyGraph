@@ -120,7 +120,7 @@ unstructured baselines against KG-grounded methods:
 | Method | Idea | Needs |
 |---|---|---|
 | `llm_only` | closed-book LLM (parametric) | LLM |
-| `vector_rag` | TF-IDF retrieval over verbalized KG facts → LLM | LLM + `rag_index/` |
+| `vector_rag` | **dense-embedding** retrieval (model2vec, free CPU) over verbalized KG facts → LLM (TF-IDF fallback) | LLM + `rag_index/` |
 | `text2sparql` | LLM writes SPARQL over the schema → execute on Fuseki → LLM phrases answer | LLM + endpoint |
 | `subgraph` | entity-link → k-hop neighbourhood → linearize → LLM | LLM + endpoint |
 
