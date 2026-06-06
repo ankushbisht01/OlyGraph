@@ -32,3 +32,6 @@ embeddings/
 # OS
 .DS_Store
 .vercel
+
+# Peer KGs downloaded for comparison
+data/external/

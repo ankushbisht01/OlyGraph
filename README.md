@@ -107,6 +107,11 @@ KG facts: **3,357,727 triples**, 155,861 athletes, 315,123 participations, 7,397
 editions, 234 NOCs, 22,769 teams; **376 `owl:sameAs`** links to Wikidata; SHACL-conformant;
 all 12 competency questions answerable. Sanity-checked vs reality (USA leads golds; Phelps 28 medals).
 
+**Cross-KG comparison** (LODStats stats + Zaveri quality dimensions): `src/kg_metrics.py` profiles
+one or more KGs side-by-side. Vs the same-domain wallscope Olympic KG, OlyGraph is larger (3.36M vs
+1.78M triples), denser (avg out-degree 6.66 vs 4.38), **100% typed** (vs 34%), and the only one
+**interlinked to Wikidata** (376 `owl:sameAs` vs 0) — see [`paper/kg_comparison.md`](paper/kg_comparison.md).
+
 ## Deployment (publish for others to query)
 
 **Live:** ontology → https://olympic-data-knowledge-graph.vercel.app ·
