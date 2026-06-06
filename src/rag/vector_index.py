@@ -4,8 +4,9 @@
 Streams data/rdf/olympics.nt once into natural-language "fact sentences" (one per participation,
 one bio per athlete, one per Games), then indexes them with a pluggable backend:
 
-  * dense  — sentence embeddings (default; CPU-friendly ONNX via fastembed, else sentence-transformers
-             or model2vec). The canonical *semantic* vector-RAG baseline.
+  * dense  — HuggingFace sentence-transformer embeddings (default: all-MiniLM-L6-v2; override with
+             EMBED_MODEL / EMBED_BACKEND). The canonical *semantic* vector-RAG baseline. Falls back
+             to fastembed (ONNX) or model2vec (static) if torch is unavailable.
   * tfidf  — TF-IDF (no extra deps; sparse lexical retrieval). Fallback / lexical ablation.
 
 Build:  ./.venv/bin/python src/rag/vector_index.py                 # auto (dense if available)
@@ -16,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import pickle
 import re
 import sys
@@ -119,42 +121,56 @@ def build_documents(limit: int | None) -> list[str]:
 
 
 # --------------------------------------------------------------------------- embedders
-def get_embedder():
-    """Return (encode_fn, name). encode_fn: list[str] -> np.ndarray(float32).
+_DEFAULT_MODELS = {
+    "sentence-transformers": "sentence-transformers/all-MiniLM-L6-v2",
+    "fastembed": "sentence-transformers/all-MiniLM-L6-v2",
+    "model2vec": "minishlab/potion-base-8M",
+}
 
-    Prefers model2vec (static embeddings — extremely fast on CPU, scales to the full corpus for
-    free), then ONNX (fastembed/MiniLM) and finally sentence-transformers if a GPU is available.
-    Build and query must use the same model, so the order is deterministic.
-    """
-    try:
-        from model2vec import StaticModel
-        m = StaticModel.from_pretrained("minishlab/potion-base-8M")
 
-        def enc(texts):
-            return np.asarray(m.encode(list(texts)), dtype="float32")
-        return enc, "model2vec/potion-base-8M"
-    except Exception:
-        pass
-    try:
-        from fastembed import TextEmbedding
-        model = TextEmbedding("sentence-transformers/all-MiniLM-L6-v2")
-
-        def enc(texts):
-            return np.asarray(list(model.embed(list(texts))), dtype="float32")
-        return enc, "fastembed/all-MiniLM-L6-v2"
-    except Exception:
-        pass
-    try:
+def _make_embedder(backend: str, model: str | None):
+    model = model or _DEFAULT_MODELS[backend]
+    short = model.split("/")[-1]
+    if backend in ("sentence-transformers", "st"):
         from sentence_transformers import SentenceTransformer
-        m = SentenceTransformer("all-MiniLM-L6-v2")
+        sm = SentenceTransformer(model)
 
         def enc(texts):
-            return m.encode(list(texts), batch_size=256, convert_to_numpy=True).astype("float32")
-        return enc, "sentence-transformers/all-MiniLM-L6-v2"
-    except Exception as e:  # noqa: BLE001
-        raise RuntimeError(
-            "No embedding backend installed. `pip install model2vec` (or fastembed / "
-            f"sentence-transformers), or build with --backend tfidf. ({e})")
+            return sm.encode(list(texts), batch_size=256, convert_to_numpy=True,
+                             show_progress_bar=False).astype("float32")
+        return enc, f"sentence-transformers/{short}"
+    if backend == "fastembed":
+        from fastembed import TextEmbedding
+        fm = TextEmbedding(model)
+
+        def enc(texts):
+            return np.asarray(list(fm.embed(list(texts))), dtype="float32")
+        return enc, f"fastembed/{short}"
+    if backend == "model2vec":
+        from model2vec import StaticModel
+        mm = StaticModel.from_pretrained(model)
+
+        def enc(texts):
+            return np.asarray(mm.encode(list(texts)), dtype="float32")
+        return enc, f"model2vec/{short}"
+    raise ValueError(f"unknown EMBED_BACKEND '{backend}'")
+
+
+def get_embedder():
+    """Return (encode_fn, name). Honours EMBED_BACKEND / EMBED_MODEL; otherwise prefers a
+    HuggingFace sentence-transformer, then fastembed (ONNX), then model2vec (static).
+    Build and query must use the same model, so resolution is deterministic."""
+    backend = os.environ.get("EMBED_BACKEND")
+    model = os.environ.get("EMBED_MODEL")
+    order = [backend] if backend else ["sentence-transformers", "fastembed", "model2vec"]
+    errors = []
+    for b in order:
+        try:
+            return _make_embedder(b, model)
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{b}: {str(e).splitlines()[0]}")
+    raise RuntimeError("No embedding backend available (" + " | ".join(errors)
+                       + "). Or build with --backend tfidf.")
 
 
 def _normalize(m: np.ndarray) -> np.ndarray:

@@ -91,7 +91,7 @@ SELECT ?s ?label WHERE {{
         values = " ".join(f"<{u}>" for u in uris)
         q = f"""PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX dct: <http://purl.org/dc/terms/>
-SELECT ?sl ?p ?o ?ol WHERE {{
+SELECT ?sl ?mid ?p ?o ?ol WHERE {{
   VALUES ?seed {{ {values} }}
   ?seed rdfs:label ?sl .
   {{ ?seed ?p ?o . OPTIONAL {{ ?o rdfs:label ?ol }} }}
@@ -99,13 +99,23 @@ SELECT ?sl ?p ?o ?ol WHERE {{
   {{ ?mid ?pin ?seed . ?mid ?p ?o . OPTIONAL {{ ?o rdfs:label ?ol }} }}
   FILTER(?p NOT IN (rdfs:label, dct:description))
 }} LIMIT {limit_per * len(uris)}"""
-        facts, seen = [], set()
+
+        def loc(x: str) -> str:
+            return x.split("#")[-1].split("/")[-1] if str(x).startswith("http") else x
+
+        direct, groups = [], {}
         for r in self.select(q):
-            s = r.get("sl", "?")
-            p = r["p"].split("#")[-1].split("/")[-1]
-            o = r.get("ol") or r.get("o", "")
-            o = o.split("#")[-1].split("/")[-1] if str(o).startswith("http") else o
-            line = f"{s} — {p} — {o}"
-            if line not in seen:
-                seen.add(line); facts.append(line)
-        return facts
+            s, p = r.get("sl", "?"), loc(r["p"])
+            if p == "type":
+                continue
+            o = loc(r.get("ol") or r.get("o", ""))
+            if r.get("mid"):  # facts of a node pointing at the seed (e.g. a participation)
+                g = groups.setdefault(r["mid"], {"seed": s, "facts": []})
+                g["facts"].append(f"{p}={o}")
+            else:
+                direct.append(f"{s} — {p}: {o}")
+        # one grouped line per intermediate node keeps medal+event+Games together
+        lines = list(dict.fromkeys(direct))
+        for g in groups.values():
+            lines.append(f"{g['seed']} — {{ {'; '.join(dict.fromkeys(g['facts']))} }}")
+        return lines

@@ -11,11 +11,11 @@ python-dotenv>=1.0
 
 # --- RAG (Phase 3) ---
 # LLM: no SDK needed — the client uses stdlib urllib (Groq/OpenAI/Anthropic). Default Groq (free).
-scikit-learn>=1.5      # TF-IDF fallback for vector-RAG
-model2vec>=0.3         # fast CPU static embeddings for dense vector-RAG (no torch); cosine via numpy
-# Optional, higher-quality embedders for vector-RAG (the code auto-detects whichever is installed):
-# fastembed>=0.3              # ONNX MiniLM, no torch (slower than model2vec on CPU)
-# sentence-transformers>=3.0  # best quality, but pulls torch (use with a GPU)
+sentence-transformers>=3.0   # dense embeddings for vector-RAG (HF; default all-MiniLM-L6-v2)
+scikit-learn>=1.5            # TF-IDF fallback (--backend tfidf; lexical-vs-dense ablation)
+# Optional alternative embedders (auto-detected; set EMBED_BACKEND to force one):
+# fastembed>=0.3             # ONNX MiniLM, no torch
+# model2vec>=0.3             # static embeddings, no torch, extremely fast on CPU
 
 # --- Notebooks / exploration ---
 jupyter>=1.0

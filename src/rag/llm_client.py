@@ -32,8 +32,13 @@ class LLM:
                 "Free Groq keys: https://console.groq.com/keys")
 
     def _post(self, url: str, headers: dict, payload: dict) -> dict:
-        req = urllib.request.Request(url, data=json.dumps(payload).encode(),
-                                     headers={"Content-Type": "application/json", **headers})
+        # A real User-Agent is required — Groq/OpenAI sit behind Cloudflare, which blocks the
+        # default "Python-urllib" agent with HTTP 403 (error 1010).
+        req = urllib.request.Request(
+            url, data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json",
+                     "User-Agent": "Mozilla/5.0 (compatible; OlyGraph-RAG/1.0)",
+                     "Accept": "application/json", **headers})
         try:
             with urllib.request.urlopen(req, timeout=120) as r:
                 return json.loads(r.read())

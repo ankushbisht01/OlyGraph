@@ -46,7 +46,11 @@ class TextToSPARQL(QAMethod):
     name = "text2sparql"
     SYS = ("You translate natural-language questions into a single SPARQL query for the OlyGraph "
            "Olympic knowledge graph. Output ONLY the SPARQL query — no explanation, no code fences. "
-           "Always declare prefixes you use. Prefer COUNT/GROUP BY for 'how many'/'most' questions.")
+           "Always declare the prefixes you use. Match entities by their rdfs:label. "
+           "Medals are individuals (oly:GoldMedal/oly:SilverMedal/oly:BronzeMedal), so to count "
+           "gold medals COUNT a bound variable such as the participation, e.g. "
+           "(COUNT(?part) AS ?n) WHERE { ?part oly:wonMedal oly:GoldMedal ; ... } — never COUNT a "
+           "constant/unbound variable. Use GROUP BY for per-group counts.")
 
     def _gen_query(self, question: str, error: str = "") -> str:
         ctx = (f"Schema:\n{self.kg.schema_text()}\n\nExample queries:\n{self.kg.examples_text()}")
