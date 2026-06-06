@@ -34,63 +34,496 @@
   },
   "@graph": [
     {
-      "@id": "oly:wonMedal",
-      "@type": [
-        "owl:ObjectProperty",
-        "owl:FunctionalProperty"
-      ],
+      "@id": "oly:Country",
+      "@type": "owl:Class",
       "rdfs:comment": {
         "@language": "en",
-        "@value": "The medal won in this participation, if any (only present for medal-winning participations)."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Participation"
+        "@value": "A country or geopolitical region associated with a National Olympic Committee."
       },
       "rdfs:label": {
         "@language": "en",
-        "@value": "won medal"
+        "@value": "Country"
       },
-      "rdfs:range": {
-        "@id": "oly:Medal"
+      "rdfs:subClassOf": {
+        "@id": "schema1:Country"
       }
     },
     {
-      "@id": "oly:locatedInCountry",
-      "@type": [
-        "owl:ObjectProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The country a city is located in."
-      },
-      "rdfs:domain": {
-        "@id": "oly:City"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "located in country"
-      },
-      "rdfs:range": {
-        "@id": "oly:Country"
-      }
-    },
-    {
-      "@id": "oly:participationTeam",
+      "@id": "oly:gamesEvent",
       "@type": "owl:ObjectProperty",
       "rdfs:comment": {
         "@language": "en",
-        "@value": "For team events, the team the athlete was part of in this participation."
+        "@value": "An event held at this edition of the Games (inverse of oly:eventAtGames)."
+      },
+      "rdfs:domain": {
+        "@id": "oly:OlympicGames"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "games event"
+      },
+      "rdfs:range": {
+        "@id": "oly:Event"
+      }
+    },
+    {
+      "@id": "oly:teamEvent",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The event a team was entered in."
+      },
+      "rdfs:domain": {
+        "@id": "oly:Team"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "team event"
+      },
+      "rdfs:range": {
+        "@id": "oly:Event"
+      }
+    },
+    {
+      "@id": "oly:hasParticipation",
+      "@type": "owl:ObjectProperty",
+      "owl:inverseOf": {
+        "@id": "oly:participationAthlete"
+      },
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates an athlete to one of their participations."
+      },
+      "rdfs:domain": {
+        "@id": "oly:Athlete"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has participation"
+      },
+      "rdfs:range": {
+        "@id": "oly:Participation"
+      }
+    },
+    {
+      "@id": "oly:NOC",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A National Olympic Committee, identified by its three-letter NOC code (e.g. USA, GBR), under which athletes compete. May map to one or more countries over history."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "National Olympic Committee"
+      },
+      "rdfs:subClassOf": {
+        "@id": "schema1:SportsOrganization"
+      }
+    },
+    {
+      "@id": "oly:endDate",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The date on which an edition of the Games closed."
+      },
+      "rdfs:domain": {
+        "@id": "oly:OlympicGames"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "end date"
+      },
+      "rdfs:range": {
+        "@id": "xsd:date"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "schema1:endDate"
+      }
+    },
+    {
+      "@id": "oly:OlympicGames",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A single edition (celebration) of the Olympic Games, e.g. the 2012 Summer Olympics. Held in a host city in a given year and season."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Olympic Games"
+      },
+      "rdfs:subClassOf": {
+        "@id": "schema1:SportsEvent"
+      }
+    },
+    {
+      "@id": "oly:nocCode",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The three-letter IOC country/committee code, e.g. 'USA'."
+      },
+      "rdfs:domain": {
+        "@id": "oly:NOC"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "NOC code"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      }
+    },
+    {
+      "@id": "oly:bronzeCount",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Number of bronze medals in a medal tally (one NOC at one edition)."
+      },
+      "rdfs:domain": {
+        "@id": "oly:MedalTally"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "bronze count"
+      },
+      "rdfs:range": {
+        "@id": "xsd:nonNegativeInteger"
+      }
+    },
+    {
+      "@id": "oly:participationAthlete",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The athlete of a participation. Functional: each participation has exactly one athlete."
       },
       "rdfs:domain": {
         "@id": "oly:Participation"
       },
       "rdfs:label": {
         "@language": "en",
-        "@value": "participation team"
+        "@value": "participation athlete"
       },
       "rdfs:range": {
+        "@id": "oly:Athlete"
+      }
+    },
+    {
+      "@id": "oly:Summer",
+      "@type": "oly:Season",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The Summer Olympic Games season."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Summer"
+      },
+      "skos:notation": "Summer"
+    },
+    {
+      "@id": "oly:tallyNOC",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The National Olympic Committee a medal tally is for."
+      },
+      "rdfs:domain": {
+        "@id": "oly:MedalTally"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "tally NOC"
+      },
+      "rdfs:range": {
+        "@id": "oly:NOC"
+      }
+    },
+    {
+      "@id": "oly:goldCount",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Number of gold medals in a medal tally (one NOC at one edition)."
+      },
+      "rdfs:domain": {
+        "@id": "oly:MedalTally"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "gold count"
+      },
+      "rdfs:range": {
+        "@id": "xsd:nonNegativeInteger"
+      }
+    },
+    {
+      "@id": "oly:season",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Whether the Games are Summer or Winter."
+      },
+      "rdfs:domain": {
+        "@id": "oly:OlympicGames"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "season"
+      },
+      "rdfs:range": {
+        "@id": "oly:Season"
+      }
+    },
+    {
+      "@id": "http://w3id.org/olympics/ontology",
+      "@type": "owl:Ontology",
+      "dcterms:alternative": {
+        "@language": "en",
+        "@value": "OlyGraph"
+      },
+      "dcterms:created": {
+        "@type": "xsd:date",
+        "@value": "2026-06-05"
+      },
+      "dcterms:creator": "Ankush Bisht",
+      "dcterms:description": {
+        "@language": "en",
+        "@value": "OlyGraph is an ontology for describing the modern Olympic Games as Linked Open Data:\nathletes, the Games (editions), sports, events, the national committees and countries that compete,\nhost cities, and — crucially — an n-ary Participation node that ties an athlete to an event at a\nspecific Games together with the result (rank) and any medal won. Designed to be populated from the\nOlympedia historical dataset and linked to Wikidata/DBpedia for true LOD."
+      },
+      "dcterms:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcterms:title": {
+        "@language": "en",
+        "@value": "OlyGraph: An Ontology for the Olympic Games"
+      },
+      "owl:versionInfo": "0.1.0",
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "OlyGraph"
+      },
+      "rdfs:seeAlso": {
+        "@id": "https://github.com/wallscope/olympics-rdf"
+      },
+      "vann:preferredNamespacePrefix": "oly",
+      "vann:preferredNamespaceUri": "http://w3id.org/olympics/ontology#"
+    },
+    {
+      "@id": "oly:eventSport",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "owl:inverseOf": {
+        "@id": "oly:sportEvent"
+      },
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The sport the event belongs to."
+      },
+      "rdfs:domain": {
+        "@id": "oly:Event"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "event sport"
+      },
+      "rdfs:range": {
+        "@id": "oly:Sport"
+      }
+    },
+    {
+      "@id": "oly:weightKg",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The athlete's weight in kilograms."
+      },
+      "rdfs:domain": {
+        "@id": "oly:Athlete"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "weight (kg)"
+      },
+      "rdfs:range": {
+        "@id": "xsd:decimal"
+      }
+    },
+    {
+      "@id": "oly:City",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A city, in particular a host city of an Olympic Games."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "City"
+      },
+      "rdfs:subClassOf": {
+        "@id": "schema1:City"
+      }
+    },
+    {
+      "@id": "oly:MedalTally",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A precomputed aggregate of the gold/silver/bronze/total medals won by one NOC at one edition of the Games. Derivable from Participations, but materialised from the source data for convenience."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Medal Tally"
+      }
+    },
+    {
+      "@id": "oly:startDate",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The date on which an edition of the Games opened."
+      },
+      "rdfs:domain": {
+        "@id": "oly:OlympicGames"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "start date"
+      },
+      "rdfs:range": {
+        "@id": "xsd:date"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "schema1:startDate"
+      }
+    },
+    {
+      "@id": "oly:Team",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A team entry in a team event, made up of several athletes representing one NOC."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Team"
+      }
+    },
+    {
+      "@id": "oly:Medal",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "An Olympic medal type awarded for placing first, second or third in an event."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Medal"
+      }
+    },
+    {
+      "@id": "oly:silverCount",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Number of silver medals in a medal tally (one NOC at one edition)."
+      },
+      "rdfs:domain": {
+        "@id": "oly:MedalTally"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "silver count"
+      },
+      "rdfs:range": {
+        "@id": "xsd:nonNegativeInteger"
+      }
+    },
+    {
+      "@id": "oly:eventParticipation",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A participation that took place in this event (inverse of oly:participationEvent)."
+      },
+      "rdfs:domain": {
+        "@id": "oly:Event"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "event participation"
+      },
+      "rdfs:range": {
+        "@id": "oly:Participation"
+      }
+    },
+    {
+      "@id": "oly:Athlete",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A person who competed in one or more Olympic events."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Athlete"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "schema1:Person"
+        },
+        {
+          "@id": "foaf:Person"
+        }
+      ]
+    },
+    {
+      "@id": "oly:teamMember",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "An athlete who is a member of the team."
+      },
+      "rdfs:domain": {
         "@id": "oly:Team"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "team member"
+      },
+      "rdfs:range": {
+        "@id": "oly:Athlete"
       }
     },
     {
@@ -107,7 +540,46 @@
       "skos:notation": "Winter"
     },
     {
-      "@id": "_:nd6220ca924da415bb2b47258baca0bc3b1",
+      "@id": "oly:representsCountry",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The country (or region) a National Olympic Committee represents."
+      },
+      "rdfs:domain": {
+        "@id": "oly:NOC"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "represents country"
+      },
+      "rdfs:range": {
+        "@id": "oly:Country"
+      }
+    },
+    {
+      "@id": "oly:participationGames",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The edition of the Games at which the participation took place."
+      },
+      "rdfs:domain": {
+        "@id": "oly:Participation"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "participation games"
+      },
+      "rdfs:range": {
+        "@id": "oly:OlympicGames"
+      }
+    },
+    {
+      "@id": "_:n8c8baf45290d4baf83257246c5c4d452b1",
       "@type": "owl:AllDisjointClasses",
       "owl:members": {
         "@list": [
@@ -151,63 +623,6 @@
       }
     },
     {
-      "@id": "oly:participationAthlete",
-      "@type": [
-        "owl:ObjectProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The athlete of a participation. Functional: each participation has exactly one athlete."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Participation"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "participation athlete"
-      },
-      "rdfs:range": {
-        "@id": "oly:Athlete"
-      }
-    },
-    {
-      "@id": "oly:Athlete",
-      "@type": "owl:Class",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "A person who competed in one or more Olympic events."
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "Athlete"
-      },
-      "rdfs:subClassOf": [
-        {
-          "@id": "schema1:Person"
-        },
-        {
-          "@id": "foaf:Person"
-        }
-      ]
-    },
-    {
-      "@id": "oly:GoldMedal",
-      "@type": "oly:Medal",
-      "owl:sameAs": {
-        "@id": "wd:Q15243387"
-      },
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The medal awarded for first place in an Olympic event."
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "Gold medal"
-      },
-      "skos:notation": "gold"
-    },
-    {
       "@id": "oly:birthDate",
       "@type": "owl:DatatypeProperty",
       "rdfs:comment": {
@@ -229,186 +644,6 @@
       }
     },
     {
-      "@id": "oly:startDate",
-      "@type": "owl:DatatypeProperty",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The date on which an edition of the Games opened."
-      },
-      "rdfs:domain": {
-        "@id": "oly:OlympicGames"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "start date"
-      },
-      "rdfs:range": {
-        "@id": "xsd:date"
-      },
-      "rdfs:subPropertyOf": {
-        "@id": "schema1:startDate"
-      }
-    },
-    {
-      "@id": "oly:NOC",
-      "@type": "owl:Class",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "A National Olympic Committee, identified by its three-letter NOC code (e.g. USA, GBR), under which athletes compete. May map to one or more countries over history."
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "National Olympic Committee"
-      },
-      "rdfs:subClassOf": {
-        "@id": "schema1:SportsOrganization"
-      }
-    },
-    {
-      "@id": "oly:nocCode",
-      "@type": [
-        "owl:DatatypeProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The three-letter IOC country/committee code, e.g. 'USA'."
-      },
-      "rdfs:domain": {
-        "@id": "oly:NOC"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "NOC code"
-      },
-      "rdfs:range": {
-        "@id": "xsd:string"
-      }
-    },
-    {
-      "@id": "oly:sportEvent",
-      "@type": "owl:ObjectProperty",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "An event belonging to this sport (inverse of oly:eventSport)."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Sport"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "sport event"
-      },
-      "rdfs:range": {
-        "@id": "oly:Event"
-      }
-    },
-    {
-      "@id": "oly:tallyNOC",
-      "@type": [
-        "owl:ObjectProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The National Olympic Committee a medal tally is for."
-      },
-      "rdfs:domain": {
-        "@id": "oly:MedalTally"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "tally NOC"
-      },
-      "rdfs:range": {
-        "@id": "oly:NOC"
-      }
-    },
-    {
-      "@id": "oly:hostedGames",
-      "@type": "owl:ObjectProperty",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "An edition of the Games hosted by this city (inverse of oly:hostCity)."
-      },
-      "rdfs:domain": {
-        "@id": "oly:City"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "hosted games"
-      },
-      "rdfs:range": {
-        "@id": "oly:OlympicGames"
-      }
-    },
-    {
-      "@id": "oly:eventParticipation",
-      "@type": "owl:ObjectProperty",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "A participation that took place in this event (inverse of oly:participationEvent)."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Event"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "event participation"
-      },
-      "rdfs:range": {
-        "@id": "oly:Participation"
-      }
-    },
-    {
-      "@id": "oly:goldCount",
-      "@type": [
-        "owl:DatatypeProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "Number of gold medals in a medal tally (one NOC at one edition)."
-      },
-      "rdfs:domain": {
-        "@id": "oly:MedalTally"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "gold count"
-      },
-      "rdfs:range": {
-        "@id": "xsd:nonNegativeInteger"
-      }
-    },
-    {
-      "@id": "oly:MedalTally",
-      "@type": "owl:Class",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "A precomputed aggregate of the gold/silver/bronze/total medals won by one NOC at one edition of the Games. Derivable from Participations, but materialised from the source data for convenience."
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "Medal Tally"
-      }
-    },
-    {
-      "@id": "oly:City",
-      "@type": "owl:Class",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "A city, in particular a host city of an Olympic Games."
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "City"
-      },
-      "rdfs:subClassOf": {
-        "@id": "schema1:City"
-      }
-    },
-    {
       "@id": "oly:rank",
       "@type": "owl:DatatypeProperty",
       "rdfs:comment": {
@@ -427,183 +662,24 @@
       }
     },
     {
-      "@id": "oly:eventAtGames",
-      "@type": [
-        "owl:ObjectProperty",
-        "owl:FunctionalProperty"
-      ],
-      "owl:inverseOf": {
-        "@id": "oly:gamesEvent"
-      },
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The edition of the Games at which the event was held."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Event"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "event at games"
-      },
-      "rdfs:range": {
-        "@id": "oly:OlympicGames"
-      }
-    },
-    {
-      "@id": "oly:totalCount",
+      "@id": "oly:isTeamEvent",
       "@type": [
         "owl:DatatypeProperty",
         "owl:FunctionalProperty"
       ],
       "rdfs:comment": {
         "@language": "en",
-        "@value": "Total medals (gold + silver + bronze) in a medal tally."
+        "@value": "Whether the event is a team event."
       },
       "rdfs:domain": {
-        "@id": "oly:MedalTally"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "total medal count"
-      },
-      "rdfs:range": {
-        "@id": "xsd:nonNegativeInteger"
-      }
-    },
-    {
-      "@id": "oly:gamesEvent",
-      "@type": "owl:ObjectProperty",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "An event held at this edition of the Games (inverse of oly:eventAtGames)."
-      },
-      "rdfs:domain": {
-        "@id": "oly:OlympicGames"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "games event"
-      },
-      "rdfs:range": {
         "@id": "oly:Event"
-      }
-    },
-    {
-      "@id": "oly:season",
-      "@type": [
-        "owl:ObjectProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "Whether the Games are Summer or Winter."
-      },
-      "rdfs:domain": {
-        "@id": "oly:OlympicGames"
       },
       "rdfs:label": {
         "@language": "en",
-        "@value": "season"
+        "@value": "is team event"
       },
       "rdfs:range": {
-        "@id": "oly:Season"
-      }
-    },
-    {
-      "@id": "oly:OlympicGames",
-      "@type": "owl:Class",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "A single edition (celebration) of the Olympic Games, e.g. the 2012 Summer Olympics. Held in a host city in a given year and season."
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "Olympic Games"
-      },
-      "rdfs:subClassOf": {
-        "@id": "schema1:SportsEvent"
-      }
-    },
-    {
-      "@id": "oly:nationality",
-      "@type": "owl:ObjectProperty",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The country recorded for the athlete in their biography (distinct from the NOC represented in a specific participation)."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Athlete"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "nationality"
-      },
-      "rdfs:range": {
-        "@id": "oly:Country"
-      }
-    },
-    {
-      "@id": "oly:weightKg",
-      "@type": [
-        "owl:DatatypeProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The athlete's weight in kilograms."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Athlete"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "weight (kg)"
-      },
-      "rdfs:range": {
-        "@id": "xsd:decimal"
-      }
-    },
-    {
-      "@id": "oly:tallyGames",
-      "@type": [
-        "owl:ObjectProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The edition of the Games a medal tally summarises."
-      },
-      "rdfs:domain": {
-        "@id": "oly:MedalTally"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "tally games"
-      },
-      "rdfs:range": {
-        "@id": "oly:OlympicGames"
-      }
-    },
-    {
-      "@id": "oly:teamEvent",
-      "@type": [
-        "owl:ObjectProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The event a team was entered in."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Team"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "team event"
-      },
-      "rdfs:range": {
-        "@id": "oly:Event"
+        "@id": "xsd:boolean"
       }
     },
     {
@@ -649,6 +725,45 @@
       }
     },
     {
+      "@id": "oly:sportEvent",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "An event belonging to this sport (inverse of oly:eventSport)."
+      },
+      "rdfs:domain": {
+        "@id": "oly:Sport"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "sport event"
+      },
+      "rdfs:range": {
+        "@id": "oly:Event"
+      }
+    },
+    {
+      "@id": "oly:teamNOC",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The National Olympic Committee a team represents."
+      },
+      "rdfs:domain": {
+        "@id": "oly:Team"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "team NOC"
+      },
+      "rdfs:range": {
+        "@id": "oly:NOC"
+      }
+    },
+    {
       "@id": "oly:Participation",
       "@type": "owl:Class",
       "rdfs:comment": {
@@ -661,136 +776,58 @@
       }
     },
     {
-      "@id": "oly:silverCount",
-      "@type": [
-        "owl:DatatypeProperty",
-        "owl:FunctionalProperty"
-      ],
+      "@id": "oly:SilverMedal",
+      "@type": "oly:Medal",
+      "owl:sameAs": {
+        "@id": "wd:Q15889641"
+      },
       "rdfs:comment": {
         "@language": "en",
-        "@value": "Number of silver medals in a medal tally (one NOC at one edition)."
-      },
-      "rdfs:domain": {
-        "@id": "oly:MedalTally"
+        "@value": "The medal awarded for second place in an Olympic event."
       },
       "rdfs:label": {
         "@language": "en",
-        "@value": "silver count"
+        "@value": "Silver medal"
       },
-      "rdfs:range": {
-        "@id": "xsd:nonNegativeInteger"
-      }
+      "skos:notation": "silver"
     },
     {
-      "@id": "oly:year",
-      "@type": [
-        "owl:DatatypeProperty",
-        "owl:FunctionalProperty"
-      ],
+      "@id": "oly:participationTeam",
+      "@type": "owl:ObjectProperty",
       "rdfs:comment": {
         "@language": "en",
-        "@value": "The calendar year in which the Games were held."
-      },
-      "rdfs:domain": {
-        "@id": "oly:OlympicGames"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "year"
-      },
-      "rdfs:range": {
-        "@id": "xsd:gYear"
-      }
-    },
-    {
-      "@id": "oly:Season",
-      "@type": "owl:Class",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The season of the Olympic Games: Summer or Winter."
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "Olympic Season"
-      },
-      "rdfs:subClassOf": {
-        "@id": "skos:Concept"
-      }
-    },
-    {
-      "@id": "oly:isTeamEvent",
-      "@type": [
-        "owl:DatatypeProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "Whether the event is a team event."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Event"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "is team event"
-      },
-      "rdfs:range": {
-        "@id": "xsd:boolean"
-      }
-    },
-    {
-      "@id": "oly:Summer",
-      "@type": "oly:Season",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The Summer Olympic Games season."
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "Summer"
-      },
-      "skos:notation": "Summer"
-    },
-    {
-      "@id": "oly:participationGames",
-      "@type": [
-        "owl:ObjectProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The edition of the Games at which the participation took place."
+        "@value": "For team events, the team the athlete was part of in this participation."
       },
       "rdfs:domain": {
         "@id": "oly:Participation"
       },
       "rdfs:label": {
         "@language": "en",
-        "@value": "participation games"
+        "@value": "participation team"
       },
       "rdfs:range": {
-        "@id": "oly:OlympicGames"
+        "@id": "oly:Team"
       }
     },
     {
-      "@id": "oly:endDate",
-      "@type": "owl:DatatypeProperty",
+      "@id": "oly:participationNOC",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
       "rdfs:comment": {
         "@language": "en",
-        "@value": "The date on which an edition of the Games closed."
+        "@value": "The National Olympic Committee the athlete represented in this participation."
       },
       "rdfs:domain": {
-        "@id": "oly:OlympicGames"
+        "@id": "oly:Participation"
       },
       "rdfs:label": {
         "@language": "en",
-        "@value": "end date"
+        "@value": "represented committee"
       },
       "rdfs:range": {
-        "@id": "xsd:date"
-      },
-      "rdfs:subPropertyOf": {
-        "@id": "schema1:endDate"
+        "@id": "oly:NOC"
       }
     },
     {
@@ -808,42 +845,6 @@
         "@value": "Bronze medal"
       },
       "skos:notation": "bronze"
-    },
-    {
-      "@id": "oly:Medal",
-      "@type": "owl:Class",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "An Olympic medal type awarded for placing first, second or third in an event."
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "Medal"
-      }
-    },
-    {
-      "@id": "oly:eventSport",
-      "@type": [
-        "owl:ObjectProperty",
-        "owl:FunctionalProperty"
-      ],
-      "owl:inverseOf": {
-        "@id": "oly:sportEvent"
-      },
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The sport the event belongs to."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Event"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "event sport"
-      },
-      "rdfs:range": {
-        "@id": "oly:Sport"
-      }
     },
     {
       "@id": "oly:sex",
@@ -867,47 +868,60 @@
       }
     },
     {
-      "@id": "http://w3id.org/olympics/ontology",
-      "@type": "owl:Ontology",
-      "dcterms:created": {
-        "@type": "xsd:date",
-        "@value": "2026-06-05"
-      },
-      "dcterms:creator": "Ankush Bisht",
-      "dcterms:description": {
-        "@language": "en",
-        "@value": "An ontology for describing the modern Olympic Games as Linked Open Data:\nathletes, the Games (editions), sports, events, the national committees and countries that compete,\nhost cities, and — crucially — an n-ary Participation node that ties an athlete to an event at a\nspecific Games together with the result (rank) and any medal won. Designed to be populated from the\nOlympedia historical dataset and linked to Wikidata/DBpedia for true LOD."
-      },
-      "dcterms:license": {
-        "@id": "https://creativecommons.org/licenses/by/4.0/"
-      },
-      "dcterms:title": {
-        "@language": "en",
-        "@value": "The Olympic Games Ontology"
-      },
-      "owl:versionInfo": "0.1.0",
-      "rdfs:seeAlso": {
-        "@id": "https://github.com/wallscope/olympics-rdf"
-      },
-      "vann:preferredNamespacePrefix": "oly",
-      "vann:preferredNamespaceUri": "http://w3id.org/olympics/ontology#"
-    },
-    {
-      "@id": "oly:teamMember",
-      "@type": "owl:ObjectProperty",
+      "@id": "oly:Season",
+      "@type": "owl:Class",
       "rdfs:comment": {
         "@language": "en",
-        "@value": "An athlete who is a member of the team."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Team"
+        "@value": "The season of the Olympic Games: Summer or Winter."
       },
       "rdfs:label": {
         "@language": "en",
-        "@value": "team member"
+        "@value": "Olympic Season"
+      },
+      "rdfs:subClassOf": {
+        "@id": "skos:Concept"
+      }
+    },
+    {
+      "@id": "oly:wonMedal",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The medal won in this participation, if any (only present for medal-winning participations)."
+      },
+      "rdfs:domain": {
+        "@id": "oly:Participation"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "won medal"
       },
       "rdfs:range": {
+        "@id": "oly:Medal"
+      }
+    },
+    {
+      "@id": "oly:heightCm",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The athlete's height in centimetres."
+      },
+      "rdfs:domain": {
         "@id": "oly:Athlete"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "height (cm)"
+      },
+      "rdfs:range": {
+        "@id": "xsd:decimal"
       }
     },
     {
@@ -935,170 +949,140 @@
       }
     },
     {
-      "@id": "oly:Country",
-      "@type": "owl:Class",
+      "@id": "oly:nationality",
+      "@type": "owl:ObjectProperty",
       "rdfs:comment": {
         "@language": "en",
-        "@value": "A country or geopolitical region associated with a National Olympic Committee."
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "Country"
-      },
-      "rdfs:subClassOf": {
-        "@id": "schema1:Country"
-      }
-    },
-    {
-      "@id": "oly:bronzeCount",
-      "@type": [
-        "owl:DatatypeProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "Number of bronze medals in a medal tally (one NOC at one edition)."
-      },
-      "rdfs:domain": {
-        "@id": "oly:MedalTally"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "bronze count"
-      },
-      "rdfs:range": {
-        "@id": "xsd:nonNegativeInteger"
-      }
-    },
-    {
-      "@id": "oly:heightCm",
-      "@type": [
-        "owl:DatatypeProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The athlete's height in centimetres."
+        "@value": "The country recorded for the athlete in their biography (distinct from the NOC represented in a specific participation)."
       },
       "rdfs:domain": {
         "@id": "oly:Athlete"
       },
       "rdfs:label": {
         "@language": "en",
-        "@value": "height (cm)"
-      },
-      "rdfs:range": {
-        "@id": "xsd:decimal"
-      }
-    },
-    {
-      "@id": "oly:Team",
-      "@type": "owl:Class",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "A team entry in a team event, made up of several athletes representing one NOC."
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "Team"
-      }
-    },
-    {
-      "@id": "oly:hasParticipation",
-      "@type": "owl:ObjectProperty",
-      "owl:inverseOf": {
-        "@id": "oly:participationAthlete"
-      },
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "Relates an athlete to one of their participations."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Athlete"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "has participation"
-      },
-      "rdfs:range": {
-        "@id": "oly:Participation"
-      }
-    },
-    {
-      "@id": "oly:participationNOC",
-      "@type": [
-        "owl:ObjectProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The National Olympic Committee the athlete represented in this participation."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Participation"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "represented committee"
-      },
-      "rdfs:range": {
-        "@id": "oly:NOC"
-      }
-    },
-    {
-      "@id": "oly:teamNOC",
-      "@type": [
-        "owl:ObjectProperty",
-        "owl:FunctionalProperty"
-      ],
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The National Olympic Committee a team represents."
-      },
-      "rdfs:domain": {
-        "@id": "oly:Team"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "team NOC"
-      },
-      "rdfs:range": {
-        "@id": "oly:NOC"
-      }
-    },
-    {
-      "@id": "oly:representsCountry",
-      "@type": "owl:ObjectProperty",
-      "rdfs:comment": {
-        "@language": "en",
-        "@value": "The country (or region) a National Olympic Committee represents."
-      },
-      "rdfs:domain": {
-        "@id": "oly:NOC"
-      },
-      "rdfs:label": {
-        "@language": "en",
-        "@value": "represents country"
+        "@value": "nationality"
       },
       "rdfs:range": {
         "@id": "oly:Country"
       }
     },
     {
-      "@id": "oly:SilverMedal",
-      "@type": "oly:Medal",
-      "owl:sameAs": {
-        "@id": "wd:Q15889641"
+      "@id": "oly:eventAtGames",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "owl:inverseOf": {
+        "@id": "oly:gamesEvent"
       },
       "rdfs:comment": {
         "@language": "en",
-        "@value": "The medal awarded for second place in an Olympic event."
+        "@value": "The edition of the Games at which the event was held."
+      },
+      "rdfs:domain": {
+        "@id": "oly:Event"
       },
       "rdfs:label": {
         "@language": "en",
-        "@value": "Silver medal"
+        "@value": "event at games"
       },
-      "skos:notation": "silver"
+      "rdfs:range": {
+        "@id": "oly:OlympicGames"
+      }
+    },
+    {
+      "@id": "oly:GoldMedal",
+      "@type": "oly:Medal",
+      "owl:sameAs": {
+        "@id": "wd:Q15243387"
+      },
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The medal awarded for first place in an Olympic event."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Gold medal"
+      },
+      "skos:notation": "gold"
+    },
+    {
+      "@id": "oly:Event",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A specific competition within a sport at one edition of the Games, e.g. 'Men's 100 metres Freestyle' at the 2012 Summer Olympics. An Event belongs to exactly one Sport and one OlympicGames."
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Event"
+      },
+      "rdfs:subClassOf": {
+        "@id": "schema1:SportsEvent"
+      }
+    },
+    {
+      "@id": "oly:tallyGames",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The edition of the Games a medal tally summarises."
+      },
+      "rdfs:domain": {
+        "@id": "oly:MedalTally"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "tally games"
+      },
+      "rdfs:range": {
+        "@id": "oly:OlympicGames"
+      }
+    },
+    {
+      "@id": "oly:year",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The calendar year in which the Games were held."
+      },
+      "rdfs:domain": {
+        "@id": "oly:OlympicGames"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "year"
+      },
+      "rdfs:range": {
+        "@id": "xsd:gYear"
+      }
+    },
+    {
+      "@id": "oly:totalCount",
+      "@type": [
+        "owl:DatatypeProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Total medals (gold + silver + bronze) in a medal tally."
+      },
+      "rdfs:domain": {
+        "@id": "oly:MedalTally"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "total medal count"
+      },
+      "rdfs:range": {
+        "@id": "xsd:nonNegativeInteger"
+      }
     },
     {
       "@id": "oly:Sport",
@@ -1116,18 +1100,42 @@
       }
     },
     {
-      "@id": "oly:Event",
-      "@type": "owl:Class",
+      "@id": "oly:hostedGames",
+      "@type": "owl:ObjectProperty",
       "rdfs:comment": {
         "@language": "en",
-        "@value": "A specific competition within a sport at one edition of the Games, e.g. 'Men's 100 metres Freestyle' at the 2012 Summer Olympics. An Event belongs to exactly one Sport and one OlympicGames."
+        "@value": "An edition of the Games hosted by this city (inverse of oly:hostCity)."
+      },
+      "rdfs:domain": {
+        "@id": "oly:City"
       },
       "rdfs:label": {
         "@language": "en",
-        "@value": "Event"
+        "@value": "hosted games"
       },
-      "rdfs:subClassOf": {
-        "@id": "schema1:SportsEvent"
+      "rdfs:range": {
+        "@id": "oly:OlympicGames"
+      }
+    },
+    {
+      "@id": "oly:locatedInCountry",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:FunctionalProperty"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The country a city is located in."
+      },
+      "rdfs:domain": {
+        "@id": "oly:City"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "located in country"
+      },
+      "rdfs:range": {
+        "@id": "oly:Country"
       }
     }
   ]

@@ -16,8 +16,10 @@
 #################################################################
 
 <http://w3id.org/olympics/ontology> a owl:Ontology ;
-    dcterms:title "The Olympic Games Ontology"@en ;
-    dcterms:description """An ontology for describing the modern Olympic Games as Linked Open Data:
+    dcterms:title "OlyGraph: An Ontology for the Olympic Games"@en ;
+    rdfs:label "OlyGraph"@en ;
+    dcterms:alternative "OlyGraph"@en ;
+    dcterms:description """OlyGraph is an ontology for describing the modern Olympic Games as Linked Open Data:
 athletes, the Games (editions), sports, events, the national committees and countries that compete,
 host cities, and — crucially — an n-ary Participation node that ties an athlete to an event at a
 specific Games together with the result (rank) and any medal won. Designed to be populated from the

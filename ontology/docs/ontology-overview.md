@@ -1,4 +1,4 @@
-# Olympic Games Ontology — Overview
+# OlyGraph — Olympic Games Ontology Overview
 
 **Namespace:** `oly: <http://w3id.org/olympics/ontology#>`
 **Version:** 0.1.0 · **License:** CC-BY-4.0

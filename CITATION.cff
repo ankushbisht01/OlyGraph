@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this knowledge graph or ontology, please cite it as below."
-title: "Olympic Games Knowledge Graph and Ontology (Linked Open Data)"
+title: "OlyGraph: An Olympic Games Knowledge Graph and Ontology (Linked Open Data)"
 authors:
   - family-names: Bisht
     given-names: Ankush

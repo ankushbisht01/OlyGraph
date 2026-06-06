@@ -1,8 +1,8 @@
-# Olympic Knowledge Graph → KG-Enhanced RAG
+# OlyGraph — Olympic Knowledge Graph → KG-Enhanced RAG
 
-An Olympic **Linked Open Data** knowledge graph, governed by a custom **ontology**, used to power a
-**knowledge-graph-enhanced RAG** application. Research goal: a paper on *using knowledge graphs for
-LLM knowledge enhancement*, with Olympic data as the case study.
+**OlyGraph** is an Olympic **Linked Open Data** knowledge graph, governed by a custom **ontology**
+(the OlyGraph ontology), used to power a **knowledge-graph-enhanced RAG** application. Research goal:
+a paper on *using knowledge graphs for LLM knowledge enhancement*, with Olympic data as the case study.
 
 ## Project status
 

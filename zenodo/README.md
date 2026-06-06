@@ -1,6 +1,6 @@
 # Zenodo archival bundle (citable DOI)
 
-Deposit the knowledge graph + ontology on [Zenodo](https://zenodo.org/) for a permanent, citable DOI
+Deposit the OlyGraph knowledge graph + ontology on [Zenodo](https://zenodo.org/) for a permanent, citable DOI
 — a reproducibility anchor for the paper and a fallback if a live endpoint disappears.
 
 ## Files deposited

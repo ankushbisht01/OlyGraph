@@ -11,15 +11,17 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <http://w3id.org/olympics/ontology> a owl:Ontology ;
+    rdfs:label "OlyGraph"@en ;
+    dcterms:alternative "OlyGraph"@en ;
     dcterms:created "2026-06-05"^^xsd:date ;
     dcterms:creator "Ankush Bisht" ;
-    dcterms:description """An ontology for describing the modern Olympic Games as Linked Open Data:
+    dcterms:description """OlyGraph is an ontology for describing the modern Olympic Games as Linked Open Data:
 athletes, the Games (editions), sports, events, the national committees and countries that compete,
 host cities, and — crucially — an n-ary Participation node that ties an athlete to an event at a
 specific Games together with the result (rank) and any medal won. Designed to be populated from the
 Olympedia historical dataset and linked to Wikidata/DBpedia for true LOD."""@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    dcterms:title "The Olympic Games Ontology"@en ;
+    dcterms:title "OlyGraph: An Ontology for the Olympic Games"@en ;
     vann:preferredNamespacePrefix "oly" ;
     vann:preferredNamespaceUri "http://w3id.org/olympics/ontology#" ;
     rdfs:seeAlso <https://github.com/wallscope/olympics-rdf> ;

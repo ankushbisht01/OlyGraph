@@ -1,5 +1,5 @@
 ---
-title: Olympic KG SPARQL Endpoint
+title: OlyGraph SPARQL Endpoint
 emoji: 🏅
 colorFrom: blue
 colorTo: indigo
@@ -9,10 +9,11 @@ pinned: false
 license: cc-by-4.0
 ---
 
-# Olympic Knowledge Graph — public SPARQL endpoint
+# OlyGraph — public SPARQL endpoint
 
-A read-only Apache Jena Fuseki endpoint over a ~3.36M-triple Olympic knowledge graph (Olympedia data,
-linked to Wikidata), governed by the [Olympic Games Ontology](http://w3id.org/olympics/ontology).
+A read-only Apache Jena Fuseki endpoint over **OlyGraph**, a ~3.36M-triple Olympic knowledge graph
+(Olympedia data, linked to Wikidata), governed by the
+[OlyGraph ontology](http://w3id.org/olympics/ontology).
 
 - **SPARQL endpoint:** `https://<your-username>-<space-name>.hf.space/olympics/sparql`
 - **Query UI:** open the Space URL and use Fuseki's interface.
