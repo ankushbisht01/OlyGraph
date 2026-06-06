@@ -15,6 +15,11 @@ data/rdf/*.gz
 # Reference ontologies downloaded for the comparison (re-fetch with the script)
 ontology/external/
 
+# Data files staged into the HF Space folder (regenerate with stage.sh)
+deploy/hf-space/olympics.nt.gz
+deploy/hf-space/sameas.nt
+deploy/hf-space/olympics-ontology.ttl
+
 # Triple store binaries / runtime
 apache-jena-fuseki*/
 *.tdb/

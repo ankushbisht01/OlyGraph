@@ -109,12 +109,19 @@ all 12 competency questions answerable. Sanity-checked vs reality (USA leads gol
 
 ## Deployment (publish for others to query)
 
-- **Ontology → Linked Open Data** (w3id.org + GitHub Pages): `python src/build_ontology_docs.py`
-  regenerates `docs/` (pyLODE HTML + Turtle/RDF-XML/JSON-LD); the w3id content-negotiation rule lives
-  in [`deploy/w3id/olympics/.htaccess`](deploy/w3id/olympics/.htaccess). Full steps:
-  [`deploy/DEPLOY-ontology.md`](deploy/DEPLOY-ontology.md). Makes `http://w3id.org/olympics/ontology` resolve.
-- **KG → public SPARQL endpoint** (Docker + Fuseki, query-only): `docker compose -f deploy/docker-compose.yml up -d --build`.
-  Deploy to Oracle Cloud Always Free / Fly.io per [`deploy/DEPLOY-kg.md`](deploy/DEPLOY-kg.md).
+All free and **no credit card** (HF Spaces/Datasets, Vercel):
+
+- **Ontology → static site** (`docs/`, regenerate with `python src/build_ontology_docs.py`):
+  deploy to **Vercel** ([`vercel.json`](vercel.json) serves `docs/` with correct RDF content types) or
+  GitHub Pages. For resolvable LOD URIs, add the w3id redirect
+  ([`deploy/w3id/olympics/.htaccess`](deploy/w3id/olympics/.htaccess), [`deploy/DEPLOY-ontology.md`](deploy/DEPLOY-ontology.md)).
+- **KG → public SPARQL endpoint**: a Docker **Hugging Face Space** (2 vCPU / 16 GB free) —
+  [`deploy/hf-space/`](deploy/hf-space/) + guide [`deploy/DEPLOY-hf.md`](deploy/DEPLOY-hf.md). The same
+  HF account also hosts the **RDF dump + a DOI** (Zenodo alternative).
+- **KG → self-host** anywhere with Docker: [`deploy/Dockerfile`](deploy/Dockerfile) +
+  `docker compose -f deploy/docker-compose.yml up -d --build` ([`deploy/DEPLOY-kg.md`](deploy/DEPLOY-kg.md)).
+
+The local Fuseki endpoint remains the source of truth for the RAG experiments; hosting is for sharing.
 
 ## Ontology at a glance
 

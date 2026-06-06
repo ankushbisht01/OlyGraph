@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "docs",
+  "cleanUrls": true,
+  "headers": [
+    { "source": "/olympics-ontology.ttl",
+      "headers": [{ "key": "Content-Type", "value": "text/turtle; charset=utf-8" }] },
+    { "source": "/olympics-ontology.jsonld",
+      "headers": [{ "key": "Content-Type", "value": "application/ld+json; charset=utf-8" }] },
+    { "source": "/olympics-ontology.rdf",
+      "headers": [{ "key": "Content-Type", "value": "application/rdf+xml; charset=utf-8" }] }
+  ]
+}
