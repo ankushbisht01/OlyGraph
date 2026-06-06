@@ -112,6 +112,27 @@ one or more KGs side-by-side. Vs the same-domain wallscope Olympic KG, OlyGraph 
 1.78M triples), denser (avg out-degree 6.66 vs 4.38), **100% typed** (vs 34%), and the only one
 **interlinked to Wikidata** (376 `owl:sameAs` vs 0) — see [`paper/kg_comparison.md`](paper/kg_comparison.md).
 
+## Phase 3 — OlyGraph-enhanced RAG
+
+Four question-answering methods over a common interface ([src/rag/](src/rag/)), comparing
+unstructured baselines against KG-grounded methods:
+
+| Method | Idea | Needs |
+|---|---|---|
+| `llm_only` | closed-book LLM (parametric) | LLM |
+| `vector_rag` | TF-IDF retrieval over verbalized KG facts → LLM | LLM + `rag_index/` |
+| `text2sparql` | LLM writes SPARQL over the schema → execute on Fuseki → LLM phrases answer | LLM + endpoint |
+| `subgraph` | entity-link → k-hop neighbourhood → linearize → LLM | LLM + endpoint |
+
+**Provider-agnostic LLM** (default **Groq**, free; also OpenAI/Anthropic) via stdlib `urllib` — no SDK.
+Set a key in `.env` (`cp .env.example .env`; `GROQ_API_KEY=…` from https://console.groq.com/keys).
+
+```bash
+./.venv/bin/python src/rag/vector_index.py          # build the TF-IDF index (once)
+./.venv/bin/python -m src.rag.ask --all "How many Olympic gold medals has Usain Bolt won?"
+./.venv/bin/python -m src.rag.ask --method text2sparql "Which country hosted the 1992 Summer Olympics?"
+```
+
 ## Deployment (publish for others to query)
 
 **Live:** ontology → https://olympic-data-knowledge-graph.vercel.app ·

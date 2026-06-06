@@ -35,3 +35,6 @@ embeddings/
 
 # Peer KGs downloaded for comparison
 data/external/
+
+# Vector index (regenerate with src/rag/vector_index.py)
+rag_index/
