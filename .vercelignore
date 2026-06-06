@@ -1,0 +1,6 @@
+# Vercel only needs the static ontology site in docs/ (+ vercel.json).
+# Ignore everything else so large files (data/rdf/olympics.nt, run/, .venv, fuseki, etc.)
+# are never uploaded (Vercel's per-file limit is 100 MB).
+/*
+!/docs
+!/vercel.json
