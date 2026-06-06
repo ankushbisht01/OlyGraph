@@ -1,0 +1,40 @@
+# w3id.org content negotiation for the Olympic Games Ontology
+# ---------------------------------------------------------------------------
+# Place this file at  perma-id/w3id.org : /olympics/.htaccess  (via a PR to
+# https://github.com/perma-id/w3id.org). It makes the permanent ontology IRI
+#   http://w3id.org/olympics/ontology
+# resolve to human-readable HTML (browsers) or RDF (Turtle/RDF-XML/JSON-LD)
+# served from GitHub Pages.
+#
+# >>> Replace PAGES_BASE below with your GitHub Pages base URL, e.g.
+#     https://ankushbisht83.github.io/olympic-knowledge-graph
+# (Everything after RewriteRule must be a single absolute URL.)
+
+Options -MultiViews
+AddType text/turtle .ttl
+AddType application/rdf+xml .rdf
+AddType application/ld+json .jsonld
+
+RewriteEngine On
+RewriteBase /olympics
+
+# --- the ontology IRI: /olympics/ontology -------------------------------------
+# RDF/XML
+RewriteCond %{HTTP_ACCEPT} application/rdf\+xml
+RewriteRule ^ontology/?$ PAGES_BASE/olympics-ontology.rdf [R=303,L]
+# JSON-LD
+RewriteCond %{HTTP_ACCEPT} application/ld\+json
+RewriteRule ^ontology/?$ PAGES_BASE/olympics-ontology.jsonld [R=303,L]
+# Turtle (explicit, or as the wildcard default for machine agents)
+RewriteCond %{HTTP_ACCEPT} text/turtle [OR]
+RewriteCond %{HTTP_ACCEPT} application/n-triples
+RewriteRule ^ontology/?$ PAGES_BASE/olympics-ontology.ttl [R=303,L]
+# HTML for browsers
+RewriteCond %{HTTP_ACCEPT} text/html [OR]
+RewriteCond %{HTTP_ACCEPT} application/xhtml\+xml
+RewriteRule ^ontology/?$ PAGES_BASE/index.html [R=303,L]
+# Default (no/unknown Accept) -> HTML documentation
+RewriteRule ^ontology/?$ PAGES_BASE/index.html [R=303,L]
+
+# Optional: let individual term IRIs (…/ontology#Athlete) also land on the docs.
+RewriteRule ^ontology#.*$ PAGES_BASE/index.html [R=303,L]

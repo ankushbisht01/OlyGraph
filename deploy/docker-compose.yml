@@ -1,0 +1,21 @@
+# Run from the repo root:  docker compose -f deploy/docker-compose.yml up -d --build
+services:
+  fuseki:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: olympic-kg-fuseki:latest
+    container_name: olympic-fuseki
+    ports:
+      - "3030:3030"          # SPARQL endpoint at http://<host>:3030/olympics/sparql
+    volumes:
+      - fuseki-db:/fuseki/db  # persists the loaded TDB2 across restarts
+    restart: unless-stopped
+    # Fuseki + TDB2 for 3.36M triples is comfortable in ~2 GB; the first-run load is the heaviest step.
+    deploy:
+      resources:
+        limits:
+          memory: 3g
+
+volumes:
+  fuseki-db:

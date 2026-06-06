@@ -1,0 +1,6 @@
+file,triples,classes,object_properties,datatype_properties,subclass_edges_total,subclass_edges_internal,RR_relationship_richness,AR_attribute_richness,IR_inheritance_richness,max_hierarchy_depth,tangledness_multi_parent_classes,functional_properties,inverse_property_pairs,domain_declarations,range_declarations,disjointness_coverage,external_vocabularies_reused,reuse_links_subclassof_external,reuse_links_subpropertyof_external,owl_sameAs_links
+olympics-ontology.ttl,326,12,23,15,9,0,0.719,1.25,0.0,1,1,24,5,38,38,12/12,3,7,3,3
+bbc-sport.ttl,509,28,46,2,21,14,0.687,0.071,0.5,3,2,0,7,47,48,0/28,5,11,6,0
+dbpedia.owl,34680,790,1172,1857,813,724,0.59,2.351,0.916,8,21,30,0,2499,2735,31/790,4,14,36,0
+schemaorg.ttl,17949,1010,865,811,987,986,0.467,0.803,0.976,5,57,0,0,0,0,2/1010,20,9,29,0
+foaf.rdf,631,15,35,27,10,9,0.778,1.8,0.6,2,1,4,8,55,55,4/15,3,2,1,0

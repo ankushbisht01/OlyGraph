@@ -1,0 +1,21 @@
+{
+  "metadata": {
+    "title": "Olympic Games Knowledge Graph and Ontology (Linked Open Data)",
+    "upload_type": "dataset",
+    "description": "<p>An Olympic Games knowledge graph published as Linked Open Data, governed by a custom OWL ontology, built from the Olympedia historical dataset and linked to Wikidata. ~3.36 million triples covering 155,861 athletes, 315,123 participations (an n-ary participation model tying athlete × event × Games × NOC × medal), 7,397 events, 64 Games editions, 234 NOCs and 22,769 teams, with 376 owl:sameAs links to Wikidata. Created as the case-study dataset for research on using knowledge graphs for LLM knowledge enhancement.</p><p>Contents: olympics-ontology.ttl (the ontology), shapes.ttl (SHACL), olympics.nt.gz (the knowledge graph, gzipped N-Triples), sameas.nt (Wikidata links).</p>",
+    "creators": [
+      { "name": "Bisht, Ankush" }
+    ],
+    "keywords": [
+      "knowledge graph", "ontology", "Linked Open Data", "RDF", "SPARQL",
+      "Olympic Games", "Olympedia", "Wikidata", "retrieval-augmented generation", "OWL"
+    ],
+    "license": "cc-by-4.0",
+    "version": "0.1.0",
+    "language": "eng",
+    "related_identifiers": [
+      { "identifier": "http://w3id.org/olympics/ontology", "relation": "isDocumentedBy", "scheme": "url" }
+    ],
+    "notes": "Source data: Olympedia (CC0) via Kaggle dataset josephcheng123456/olympic-historical-dataset-from-olympediaorg."
+  }
+}

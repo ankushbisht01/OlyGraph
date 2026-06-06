@@ -1,0 +1,88 @@
+# Example SPARQL queries over the Olympic KG.
+# These demonstrate the ontology and serve as few-shot exemplars for text-to-SPARQL (Phase 3).
+# Categories mirror the evaluation benchmark: factual, aggregation, multi-hop, temporal.
+#
+# PREFIX block to prepend to each query:
+#   PREFIX oly:  <http://w3id.org/olympics/ontology#>
+#   PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# ---------------------------------------------------------------------------
+# [factual] Which athletes won a gold medal in the 100 m (men) at London 2012?
+# ---------------------------------------------------------------------------
+PREFIX oly:  <http://w3id.org/olympics/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?athleteName WHERE {
+  ?games   oly:year "2012"^^<http://www.w3.org/2001/XMLSchema#gYear> ;
+           oly:season oly:Summer .
+  ?event   oly:eventAtGames ?games ;
+           rdfs:label ?eventLabel .
+  FILTER(CONTAINS(LCASE(?eventLabel), "100 metres"))
+  ?part    oly:participationEvent ?event ;
+           oly:wonMedal oly:GoldMedal ;
+           oly:participationAthlete ?athlete .
+  ?athlete rdfs:label ?athleteName .
+}
+
+# ---------------------------------------------------------------------------
+# [aggregation] Top 10 countries by total gold medals, all-time.
+# ---------------------------------------------------------------------------
+PREFIX oly: <http://w3id.org/olympics/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?nocCode (COUNT(?part) AS ?golds) WHERE {
+  ?part oly:wonMedal oly:GoldMedal ;
+        oly:participationNOC ?noc .
+  ?noc  oly:nocCode ?nocCode .
+}
+GROUP BY ?nocCode
+ORDER BY DESC(?golds)
+LIMIT 10
+
+# ---------------------------------------------------------------------------
+# [multi-hop] All medals won by athletes representing the host country of each
+# Games, at that same Games (athlete -> participation -> NOC -> country == host).
+# ---------------------------------------------------------------------------
+PREFIX oly: <http://w3id.org/olympics/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?athleteName ?medalLabel ?year WHERE {
+  ?games oly:year ?year ;
+         oly:hostCity/oly:locatedInCountry ?hostCountry .
+  ?part  oly:participationGames ?games ;
+         oly:participationNOC/oly:representsCountry ?hostCountry ;
+         oly:wonMedal ?medal ;
+         oly:participationAthlete ?athlete .
+  ?athlete rdfs:label ?athleteName .
+  ?medal   rdfs:label ?medalLabel .
+}
+ORDER BY ?year
+
+# ---------------------------------------------------------------------------
+# [temporal] Career medal count per athlete across all editions, with span of
+# years they competed (earliest .. latest Games).
+# ---------------------------------------------------------------------------
+PREFIX oly: <http://w3id.org/olympics/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?athleteName (COUNT(?medal) AS ?medals)
+       (MIN(?year) AS ?firstGames) (MAX(?year) AS ?lastGames) WHERE {
+  ?part    oly:participationAthlete ?athlete ;
+           oly:participationGames ?games ;
+           oly:wonMedal ?medal .
+  ?games   oly:year ?year .
+  ?athlete rdfs:label ?athleteName .
+}
+GROUP BY ?athleteName
+HAVING (COUNT(?medal) >= 5)
+ORDER BY DESC(?medals)
+
+# ---------------------------------------------------------------------------
+# [factual/external] Athlete with their owl:sameAs link to Wikidata (LOD check).
+# ---------------------------------------------------------------------------
+PREFIX oly: <http://w3id.org/olympics/ontology#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?athleteName ?wikidata WHERE {
+  ?athlete a oly:Athlete ;
+           rdfs:label ?athleteName ;
+           owl:sameAs ?wikidata .
+  FILTER(STRSTARTS(STR(?wikidata), "http://www.wikidata.org/"))
+}
+LIMIT 25

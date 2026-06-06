@@ -1,0 +1,64 @@
+@prefix oly:   <http://w3id.org/olympics/ontology#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# SHACL shapes for the Olympic KG.
+# Run with pyshacl against the generated data graph + the ontology.
+#################################################################
+
+oly:AthleteShape a sh:NodeShape ;
+    sh:targetClass oly:Athlete ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:datatype xsd:string ;
+                  sh:message "Every athlete must have a name (rdfs:label)." ] ;
+    sh:property [ sh:path oly:sex ; sh:maxCount 1 ;
+                  sh:in ( "Male" "Female" ) ;
+                  sh:message "Athlete sex, if present, must be 'Male' or 'Female'." ] ;
+    sh:property [ sh:path oly:heightCm ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+                  sh:minInclusive 50 ; sh:maxInclusive 260 ] ;
+    sh:property [ sh:path oly:weightKg ; sh:maxCount 1 ; sh:datatype xsd:decimal ;
+                  sh:minInclusive 20 ; sh:maxInclusive 250 ] ;
+    sh:property [ sh:path oly:nationality ; sh:class oly:Country ] .
+
+oly:OlympicGamesShape a sh:NodeShape ;
+    sh:targetClass oly:OlympicGames ;
+    sh:property [ sh:path oly:year ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:gYear ;
+                  sh:message "Every Games edition must have exactly one year." ] ;
+    sh:property [ sh:path oly:season ; sh:minCount 1 ; sh:maxCount 1 ; sh:class oly:Season ;
+                  sh:message "Every Games edition must have a season (Summer/Winter)." ] ;
+    sh:property [ sh:path oly:hostCity ; sh:maxCount 1 ; sh:class oly:City ] .
+
+oly:EventShape a sh:NodeShape ;
+    sh:targetClass oly:Event ;
+    sh:property [ sh:path oly:eventSport ; sh:minCount 1 ; sh:maxCount 1 ; sh:class oly:Sport ;
+                  sh:message "Every event must belong to exactly one sport." ] ;
+    sh:property [ sh:path oly:eventAtGames ; sh:minCount 1 ; sh:maxCount 1 ; sh:class oly:OlympicGames ;
+                  sh:message "Every event must belong to exactly one Games edition." ] ;
+    sh:property [ sh:path oly:isTeamEvent ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .
+
+oly:ParticipationShape a sh:NodeShape ;
+    sh:targetClass oly:Participation ;
+    sh:property [ sh:path oly:participationAthlete ; sh:minCount 1 ; sh:maxCount 1 ; sh:class oly:Athlete ;
+                  sh:message "Every participation must reference exactly one athlete." ] ;
+    sh:property [ sh:path oly:participationEvent ; sh:minCount 1 ; sh:maxCount 1 ; sh:class oly:Event ;
+                  sh:message "Every participation must reference exactly one event." ] ;
+    sh:property [ sh:path oly:participationNOC ; sh:maxCount 1 ; sh:class oly:NOC ] ;
+    sh:property [ sh:path oly:wonMedal ; sh:maxCount 1 ; sh:class oly:Medal ;
+                  sh:message "A participation wins at most one medal." ] ;
+    sh:property [ sh:path oly:rank ; sh:maxCount 1 ; sh:datatype xsd:string ] .
+
+oly:NOCShape a sh:NodeShape ;
+    sh:targetClass oly:NOC ;
+    sh:property [ sh:path oly:nocCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+                  sh:pattern "^[A-Z]{3}$" ;
+                  sh:message "An NOC must have a single three-letter uppercase code." ] .
+
+oly:MedalTallyShape a sh:NodeShape ;
+    sh:targetClass oly:MedalTally ;
+    sh:property [ sh:path oly:tallyGames ; sh:minCount 1 ; sh:maxCount 1 ; sh:class oly:OlympicGames ] ;
+    sh:property [ sh:path oly:tallyNOC ; sh:minCount 1 ; sh:maxCount 1 ; sh:class oly:NOC ] ;
+    sh:property [ sh:path oly:goldCount ; sh:maxCount 1 ; sh:datatype xsd:nonNegativeInteger ] ;
+    sh:property [ sh:path oly:silverCount ; sh:maxCount 1 ; sh:datatype xsd:nonNegativeInteger ] ;
+    sh:property [ sh:path oly:bronzeCount ; sh:maxCount 1 ; sh:datatype xsd:nonNegativeInteger ] ;
+    sh:property [ sh:path oly:totalCount ; sh:maxCount 1 ; sh:datatype xsd:nonNegativeInteger ] .

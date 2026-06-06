@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Secrets / config
+.env
+
+# Raw data (downloaded from Kaggle; not redistributed) and generated artifacts
+data/raw/
+data/rdf/*.nt
+data/rdf/*.gz
+
+# Reference ontologies downloaded for the comparison (re-fetch with the script)
+ontology/external/
+
+# Triple store binaries / runtime
+apache-jena-fuseki*/
+*.tdb/
+run/
+
+# Vector index
+*.faiss
+embeddings/
+
+# OS
+.DS_Store

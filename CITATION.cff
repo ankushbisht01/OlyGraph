@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this knowledge graph or ontology, please cite it as below."
+title: "Olympic Games Knowledge Graph and Ontology (Linked Open Data)"
+authors:
+  - family-names: Bisht
+    given-names: Ankush
+version: 0.1.0
+date-released: 2026-06-06
+license: CC-BY-4.0
+keywords:
+  - knowledge graph
+  - ontology
+  - Linked Open Data
+  - Olympic Games
+  - retrieval-augmented generation
+url: "http://w3id.org/olympics/ontology"

@@ -1,0 +1,382 @@
+@prefix oly:     <http://w3id.org/olympics/ontology#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix schema:  <http://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix void:    <http://rdfs.org/ns/void#> .
+@prefix wd:      <http://www.wikidata.org/entity/> .
+
+#################################################################
+#    Ontology metadata
+#################################################################
+
+<http://w3id.org/olympics/ontology> a owl:Ontology ;
+    dcterms:title "The Olympic Games Ontology"@en ;
+    dcterms:description """An ontology for describing the modern Olympic Games as Linked Open Data:
+athletes, the Games (editions), sports, events, the national committees and countries that compete,
+host cities, and — crucially — an n-ary Participation node that ties an athlete to an event at a
+specific Games together with the result (rank) and any medal won. Designed to be populated from the
+Olympedia historical dataset and linked to Wikidata/DBpedia for true LOD."""@en ;
+    dcterms:creator "Ankush Bisht" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:created "2026-06-05"^^xsd:date ;
+    owl:versionInfo "0.1.0" ;
+    vann:preferredNamespacePrefix "oly" ;
+    vann:preferredNamespaceUri "http://w3id.org/olympics/ontology#" ;
+    rdfs:seeAlso <https://github.com/wallscope/olympics-rdf> .
+
+#################################################################
+#    Classes
+#################################################################
+
+oly:Athlete a owl:Class ;
+    rdfs:label "Athlete"@en ;
+    rdfs:comment "A person who competed in one or more Olympic events."@en ;
+    rdfs:subClassOf schema:Person , foaf:Person .
+
+oly:OlympicGames a owl:Class ;
+    rdfs:label "Olympic Games"@en ;
+    rdfs:comment "A single edition (celebration) of the Olympic Games, e.g. the 2012 Summer Olympics. Held in a host city in a given year and season."@en ;
+    rdfs:subClassOf schema:SportsEvent .
+
+oly:Sport a owl:Class ;
+    rdfs:label "Sport"@en ;
+    rdfs:comment "A sport contested at the Olympics, e.g. Athletics, Swimming, Judo."@en ;
+    rdfs:subClassOf skos:Concept .
+
+oly:Event a owl:Class ;
+    rdfs:label "Event"@en ;
+    rdfs:comment "A specific competition within a sport at one edition of the Games, e.g. 'Men's 100 metres Freestyle' at the 2012 Summer Olympics. An Event belongs to exactly one Sport and one OlympicGames."@en ;
+    rdfs:subClassOf schema:SportsEvent .
+
+oly:Participation a owl:Class ;
+    rdfs:label "Participation"@en ;
+    rdfs:comment """An n-ary relation node reifying the fact that an Athlete took part in an Event
+(at a given Games), representing a given NOC, achieving a given rank, and possibly winning a Medal.
+This reification is necessary because 'athlete won a medal' is only meaningful together with the
+event, the edition and the represented committee — a single athlete has many Participations."""@en .
+
+oly:Team a owl:Class ;
+    rdfs:label "Team"@en ;
+    rdfs:comment "A team entry in a team event, made up of several athletes representing one NOC."@en .
+
+oly:Medal a owl:Class ;
+    rdfs:label "Medal"@en ;
+    rdfs:comment "An Olympic medal type awarded for placing first, second or third in an event."@en .
+
+oly:NOC a owl:Class ;
+    rdfs:label "National Olympic Committee"@en ;
+    rdfs:comment "A National Olympic Committee, identified by its three-letter NOC code (e.g. USA, GBR), under which athletes compete. May map to one or more countries over history."@en ;
+    rdfs:subClassOf schema:SportsOrganization .
+
+oly:Country a owl:Class ;
+    rdfs:label "Country"@en ;
+    rdfs:comment "A country or geopolitical region associated with a National Olympic Committee."@en ;
+    rdfs:subClassOf schema:Country .
+
+oly:City a owl:Class ;
+    rdfs:label "City"@en ;
+    rdfs:comment "A city, in particular a host city of an Olympic Games."@en ;
+    rdfs:subClassOf schema:City .
+
+oly:Season a owl:Class ;
+    rdfs:label "Olympic Season"@en ;
+    rdfs:comment "The season of the Olympic Games: Summer or Winter."@en ;
+    rdfs:subClassOf skos:Concept .
+
+oly:MedalTally a owl:Class ;
+    rdfs:label "Medal Tally"@en ;
+    rdfs:comment "A precomputed aggregate of the gold/silver/bronze/total medals won by one NOC at one edition of the Games. Derivable from Participations, but materialised from the source data for convenience."@en .
+
+# The principal classes are pairwise disjoint.
+[] a owl:AllDisjointClasses ;
+    owl:members ( oly:Athlete oly:OlympicGames oly:Sport oly:Event oly:Participation
+                  oly:Team oly:Medal oly:NOC oly:Country oly:City oly:Season oly:MedalTally ) .
+
+#################################################################
+#    Individuals — Medals and Seasons (controlled vocabulary)
+#################################################################
+
+oly:GoldMedal a oly:Medal ;
+    rdfs:label "Gold medal"@en ;
+    rdfs:comment "The medal awarded for first place in an Olympic event."@en ;
+    skos:notation "gold" ;
+    owl:sameAs wd:Q15243387 .
+
+oly:SilverMedal a oly:Medal ;
+    rdfs:label "Silver medal"@en ;
+    rdfs:comment "The medal awarded for second place in an Olympic event."@en ;
+    skos:notation "silver" ;
+    owl:sameAs wd:Q15889641 .
+
+oly:BronzeMedal a oly:Medal ;
+    rdfs:label "Bronze medal"@en ;
+    rdfs:comment "The medal awarded for third place in an Olympic event."@en ;
+    skos:notation "bronze" ;
+    owl:sameAs wd:Q15889643 .
+
+oly:Summer a oly:Season ;
+    rdfs:label "Summer"@en ;
+    rdfs:comment "The Summer Olympic Games season."@en ;
+    skos:notation "Summer" .
+
+oly:Winter a oly:Season ;
+    rdfs:label "Winter"@en ;
+    rdfs:comment "The Winter Olympic Games season."@en ;
+    skos:notation "Winter" .
+
+#################################################################
+#    Object properties
+#################################################################
+
+### Athlete <-> Participation
+oly:hasParticipation a owl:ObjectProperty ;
+    rdfs:label "has participation"@en ;
+    rdfs:comment "Relates an athlete to one of their participations."@en ;
+    rdfs:domain oly:Athlete ;
+    rdfs:range oly:Participation ;
+    owl:inverseOf oly:participationAthlete .
+
+oly:participationAthlete a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "participation athlete"@en ;
+    rdfs:comment "The athlete of a participation. Functional: each participation has exactly one athlete."@en ;
+    rdfs:domain oly:Participation ;
+    rdfs:range oly:Athlete .
+
+### Participation -> Event
+oly:participationEvent a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "participation event"@en ;
+    rdfs:comment "The event in which the participation took place."@en ;
+    rdfs:domain oly:Participation ;
+    rdfs:range oly:Event ;
+    owl:inverseOf oly:eventParticipation .
+
+oly:eventParticipation a owl:ObjectProperty ;
+    rdfs:label "event participation"@en ;
+    rdfs:comment "A participation that took place in this event (inverse of oly:participationEvent)."@en ;
+    rdfs:domain oly:Event ;
+    rdfs:range oly:Participation .
+
+### Participation -> Games (redundant with Event->Games but materialised for convenient querying)
+oly:participationGames a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "participation games"@en ;
+    rdfs:comment "The edition of the Games at which the participation took place."@en ;
+    rdfs:domain oly:Participation ;
+    rdfs:range oly:OlympicGames .
+
+### Participation -> NOC represented
+oly:participationNOC a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "represented committee"@en ;
+    rdfs:comment "The National Olympic Committee the athlete represented in this participation."@en ;
+    rdfs:domain oly:Participation ;
+    rdfs:range oly:NOC .
+
+### Participation -> Medal
+oly:wonMedal a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "won medal"@en ;
+    rdfs:comment "The medal won in this participation, if any (only present for medal-winning participations)."@en ;
+    rdfs:domain oly:Participation ;
+    rdfs:range oly:Medal .
+
+### Participation -> Team
+oly:participationTeam a owl:ObjectProperty ;
+    rdfs:label "participation team"@en ;
+    rdfs:comment "For team events, the team the athlete was part of in this participation."@en ;
+    rdfs:domain oly:Participation ;
+    rdfs:range oly:Team .
+
+### Event -> Sport
+oly:eventSport a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "event sport"@en ;
+    rdfs:comment "The sport the event belongs to."@en ;
+    rdfs:domain oly:Event ;
+    rdfs:range oly:Sport ;
+    owl:inverseOf oly:sportEvent .
+
+oly:sportEvent a owl:ObjectProperty ;
+    rdfs:label "sport event"@en ;
+    rdfs:comment "An event belonging to this sport (inverse of oly:eventSport)."@en ;
+    rdfs:domain oly:Sport ;
+    rdfs:range oly:Event .
+
+### Event -> Games
+oly:eventAtGames a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "event at games"@en ;
+    rdfs:comment "The edition of the Games at which the event was held."@en ;
+    rdfs:domain oly:Event ;
+    rdfs:range oly:OlympicGames ;
+    owl:inverseOf oly:gamesEvent .
+
+oly:gamesEvent a owl:ObjectProperty ;
+    rdfs:label "games event"@en ;
+    rdfs:comment "An event held at this edition of the Games (inverse of oly:eventAtGames)."@en ;
+    rdfs:domain oly:OlympicGames ;
+    rdfs:range oly:Event .
+
+### Games -> host City / Season
+oly:hostCity a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "host city"@en ;
+    rdfs:comment "The host city of the Games."@en ;
+    rdfs:domain oly:OlympicGames ;
+    rdfs:range oly:City ;
+    owl:inverseOf oly:hostedGames .
+
+oly:hostedGames a owl:ObjectProperty ;
+    rdfs:label "hosted games"@en ;
+    rdfs:comment "An edition of the Games hosted by this city (inverse of oly:hostCity)."@en ;
+    rdfs:domain oly:City ;
+    rdfs:range oly:OlympicGames .
+
+oly:season a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "season"@en ;
+    rdfs:comment "Whether the Games are Summer or Winter."@en ;
+    rdfs:domain oly:OlympicGames ;
+    rdfs:range oly:Season .
+
+### City -> Country
+oly:locatedInCountry a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "located in country"@en ;
+    rdfs:comment "The country a city is located in."@en ;
+    rdfs:domain oly:City ;
+    rdfs:range oly:Country .
+
+### NOC -> Country
+oly:representsCountry a owl:ObjectProperty ;
+    rdfs:label "represents country"@en ;
+    rdfs:comment "The country (or region) a National Olympic Committee represents."@en ;
+    rdfs:domain oly:NOC ;
+    rdfs:range oly:Country .
+
+### Athlete -> nationality (bio-level)
+oly:nationality a owl:ObjectProperty ;
+    rdfs:label "nationality"@en ;
+    rdfs:comment "The country recorded for the athlete in their biography (distinct from the NOC represented in a specific participation)."@en ;
+    rdfs:domain oly:Athlete ;
+    rdfs:range oly:Country .
+
+### Team relations
+oly:teamNOC a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "team NOC"@en ;
+    rdfs:comment "The National Olympic Committee a team represents."@en ;
+    rdfs:domain oly:Team ;
+    rdfs:range oly:NOC .
+
+oly:teamEvent a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "team event"@en ;
+    rdfs:comment "The event a team was entered in."@en ;
+    rdfs:domain oly:Team ;
+    rdfs:range oly:Event .
+
+oly:teamMember a owl:ObjectProperty ;
+    rdfs:label "team member"@en ;
+    rdfs:comment "An athlete who is a member of the team."@en ;
+    rdfs:domain oly:Team ;
+    rdfs:range oly:Athlete .
+
+### MedalTally relations
+oly:tallyGames a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "tally games"@en ;
+    rdfs:comment "The edition of the Games a medal tally summarises."@en ;
+    rdfs:domain oly:MedalTally ;
+    rdfs:range oly:OlympicGames .
+
+oly:tallyNOC a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "tally NOC"@en ;
+    rdfs:comment "The National Olympic Committee a medal tally is for."@en ;
+    rdfs:domain oly:MedalTally ;
+    rdfs:range oly:NOC .
+
+#################################################################
+#    Datatype properties
+#################################################################
+
+oly:sex a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "sex"@en ;
+    rdfs:comment "The athlete's sex as recorded by Olympedia ('Male' or 'Female'). Aligns with schema:gender."@en ;
+    rdfs:domain oly:Athlete ;
+    rdfs:range xsd:string .
+
+oly:birthDate a owl:DatatypeProperty ;
+    rdfs:label "birth date"@en ;
+    rdfs:comment "The athlete's date (or year) of birth."@en ;
+    rdfs:subPropertyOf schema:birthDate ;
+    rdfs:domain oly:Athlete ;
+    rdfs:range xsd:date .
+
+oly:heightCm a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "height (cm)"@en ;
+    rdfs:comment "The athlete's height in centimetres."@en ;
+    rdfs:domain oly:Athlete ;
+    rdfs:range xsd:decimal .
+
+oly:weightKg a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "weight (kg)"@en ;
+    rdfs:comment "The athlete's weight in kilograms."@en ;
+    rdfs:domain oly:Athlete ;
+    rdfs:range xsd:decimal .
+
+oly:nocCode a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "NOC code"@en ;
+    rdfs:comment "The three-letter IOC country/committee code, e.g. 'USA'."@en ;
+    rdfs:domain oly:NOC ;
+    rdfs:range xsd:string .
+
+oly:year a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "year"@en ;
+    rdfs:comment "The calendar year in which the Games were held."@en ;
+    rdfs:domain oly:OlympicGames ;
+    rdfs:range xsd:gYear .
+
+oly:startDate a owl:DatatypeProperty ;
+    rdfs:label "start date"@en ;
+    rdfs:comment "The date on which an edition of the Games opened."@en ;
+    rdfs:subPropertyOf schema:startDate ;
+    rdfs:domain oly:OlympicGames ;
+    rdfs:range xsd:date .
+
+oly:endDate a owl:DatatypeProperty ;
+    rdfs:label "end date"@en ;
+    rdfs:comment "The date on which an edition of the Games closed."@en ;
+    rdfs:subPropertyOf schema:endDate ;
+    rdfs:domain oly:OlympicGames ;
+    rdfs:range xsd:date .
+
+oly:rank a owl:DatatypeProperty ;
+    rdfs:label "rank / position"@en ;
+    rdfs:comment "The finishing position recorded for the participation (e.g. '1', '2', 'DNF', 'AC'). Kept as a string because Olympedia records non-numeric placements."@en ;
+    rdfs:domain oly:Participation ;
+    rdfs:range xsd:string .
+
+oly:isTeamEvent a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "is team event"@en ;
+    rdfs:comment "Whether the event is a team event."@en ;
+    rdfs:domain oly:Event ;
+    rdfs:range xsd:boolean .
+
+oly:resultFormat a owl:DatatypeProperty ;
+    rdfs:label "result format"@en ;
+    rdfs:comment "Olympedia's description of how the event was contested/measured."@en ;
+    rdfs:domain oly:Event ;
+    rdfs:range xsd:string .
+
+oly:goldCount a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "gold count"@en ;
+    rdfs:comment "Number of gold medals in a medal tally (one NOC at one edition)."@en ;
+    rdfs:domain oly:MedalTally ; rdfs:range xsd:nonNegativeInteger .
+oly:silverCount a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "silver count"@en ;
+    rdfs:comment "Number of silver medals in a medal tally (one NOC at one edition)."@en ;
+    rdfs:domain oly:MedalTally ; rdfs:range xsd:nonNegativeInteger .
+oly:bronzeCount a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "bronze count"@en ;
+    rdfs:comment "Number of bronze medals in a medal tally (one NOC at one edition)."@en ;
+    rdfs:domain oly:MedalTally ; rdfs:range xsd:nonNegativeInteger .
+oly:totalCount a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "total medal count"@en ;
+    rdfs:comment "Total medals (gold + silver + bronze) in a medal tally."@en ;
+    rdfs:domain oly:MedalTally ; rdfs:range xsd:nonNegativeInteger .

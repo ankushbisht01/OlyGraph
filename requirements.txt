@@ -1,0 +1,21 @@
+# --- Core RDF / ontology / KG ---
+rdflib>=7.0            # RDF graph construction, Turtle parsing, SPARQL
+pyshacl>=0.26          # SHACL validation of the ontology & generated KG
+owlrl>=6.0             # pure-Python RDFS/OWL-RL reasoner (no Java needed)
+SPARQLWrapper>=2.0     # query remote endpoints (Wikidata) + local Fuseki
+
+# --- ETL ---
+pandas>=2.2
+rapidfuzz>=3.9         # fuzzy name matching for entity linking to Wikidata
+python-dotenv>=1.0
+
+# --- RAG (Phase 3) ---
+anthropic>=0.40        # Claude models (claude-opus-4-8, claude-sonnet-4-6)
+sentence-transformers>=3.0   # embeddings for the vector-RAG baseline
+faiss-cpu>=1.8         # vector index for the vector-RAG baseline
+
+# --- Notebooks / exploration ---
+jupyter>=1.0
+
+# NOTE: faiss-cpu / sentence-transformers may lag on very new Python versions.
+# Phase 0/1 (scaffolding + ontology) only require: rdflib, pyshacl, owlready2.
