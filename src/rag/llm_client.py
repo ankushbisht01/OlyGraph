@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 
@@ -34,16 +35,22 @@ class LLM:
     def _post(self, url: str, headers: dict, payload: dict) -> dict:
         # A real User-Agent is required — Groq/OpenAI sit behind Cloudflare, which blocks the
         # default "Python-urllib" agent with HTTP 403 (error 1010).
-        req = urllib.request.Request(
-            url, data=json.dumps(payload).encode(),
-            headers={"Content-Type": "application/json",
-                     "User-Agent": "Mozilla/5.0 (compatible; OlyGraph-RAG/1.0)",
-                     "Accept": "application/json", **headers})
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return json.loads(r.read())
-        except urllib.error.HTTPError as e:
-            raise RuntimeError(f"{self.provider} API error {e.code}: {e.read().decode()[:500]}")
+        data = json.dumps(payload).encode()
+        all_headers = {"Content-Type": "application/json",
+                       "User-Agent": "Mozilla/5.0 (compatible; OlyGraph-RAG/1.0)",
+                       "Accept": "application/json", **headers}
+        for attempt in range(5):
+            try:
+                req = urllib.request.Request(url, data=data, headers=all_headers)
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    return json.loads(r.read())
+            except urllib.error.HTTPError as e:
+                body = e.read().decode()[:500]
+                if e.code == 429 and attempt < 4:  # rate limited — honour Retry-After then retry
+                    wait = float(e.headers.get("retry-after", 0) or 0) or 2 ** (attempt + 1)
+                    time.sleep(min(wait, 30))
+                    continue
+                raise RuntimeError(f"{self.provider} API error {e.code}: {body}")
 
     def complete(self, system: str, user: str, max_tokens: int = 1024) -> str:
         if self.provider == "anthropic":

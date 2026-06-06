@@ -1,0 +1,148 @@
+{
+  "provider": "groq",
+  "model": "llama-3.3-70b-versatile",
+  "accuracy": {
+    "llm_only": 2,
+    "vector_rag": 4,
+    "text2sparql": 6,
+    "subgraph": 5
+  },
+  "results": [
+    {
+      "question": "What is the height in centimetres of the athlete A. G. Kruger?",
+      "category": "factual-obscure",
+      "gold": "193.0",
+      "answers": {
+        "llm_only": "A. G. Kruger, the American hammer thrower, is 188 cm tall.",
+        "vector_rag": "The height of A. G. Kruger is 193 cm.",
+        "text2sparql": "The height of A. G. Kruger is 193.0 cm.",
+        "subgraph": "The height of A. G. Kruger is 193.0 cm."
+      },
+      "verdict": {
+        "llm_only": false,
+        "vector_rag": true,
+        "text2sparql": true,
+        "subgraph": true
+      }
+    },
+    {
+      "question": "Which country did the athlete AJ Odumosu represent at the Olympics?",
+      "category": "factual-obscure",
+      "gold": "Nigeria",
+      "answers": {
+        "llm_only": "AJ Odumosu represented Nigeria at the Olympics.",
+        "vector_rag": "Nigeria.",
+        "text2sparql": "Nigeria.",
+        "subgraph": "Nigeria."
+      },
+      "verdict": {
+        "llm_only": true,
+        "vector_rag": true,
+        "text2sparql": true,
+        "subgraph": true
+      }
+    },
+    {
+      "question": "In which sport did the athlete A. J. Edelman compete at the Olympics?",
+      "category": "multi-hop",
+      "gold": "Skeleton",
+      "answers": {
+        "llm_only": "A.J. Edelman competed in the sport of Skeleton at the Olympics, but I also found information that he competed in the sport of Bobsleigh and more notably, he is an Olympic athlete in the sport of  Bobsleigh and also competed for Israel in the sport of Skeleton and also in the sport of  Luge's cousin, the sport of Bobsleigh's cousin:  the sport of Skeleton's cousin: the sport of Luge's and Skeleton's cousin: Bobsleigh's and Luge's and Skeleton's cousin, the sport of:  the sport of: Monobob and 4-man Bobsleigh and 2-man Bobsleigh and the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of: the sport of",
+        "vector_rag": "A. J. Edelman competed in Skeleton at the Olympics.",
+        "text2sparql": "Skeleton.",
+        "subgraph": "The athlete A. J. Edelman competed in the sport of Skeleton at the Olympics."
+      },
+      "verdict": {
+        "llm_only": false,
+        "vector_rag": true,
+        "text2sparql": true,
+        "subgraph": true
+      }
+    },
+    {
+      "question": "In which year did the athlete A Lamusi compete at the Olympic Games?",
+      "category": "temporal",
+      "gold": "2012",
+      "answers": {
+        "llm_only": "I am unsure of the information about the athlete A Lamusi, including the year they competed at the Olympic Games.",
+        "vector_rag": "A Lamusi competed at the 2012 Summer Olympics.",
+        "text2sparql": "2012.",
+        "subgraph": "The athlete A Lamusi competed at the 2012 Summer Olympics."
+      },
+      "verdict": {
+        "llm_only": false,
+        "vector_rag": true,
+        "text2sparql": true,
+        "subgraph": true
+      }
+    },
+    {
+      "question": "How many athletes did Mongolia send to the 1980 Summer Olympics?",
+      "category": "counting",
+      "gold": "43",
+      "answers": {
+        "llm_only": "Mongolia sent 43 athletes to the 1980 Summer Olympics.",
+        "vector_rag": "There were at least 7 athletes:  1. Tserendorjiin Dagvadorj  2. Dambajavyn Tsend-Ayuush  3. Dorjpalamyn Tsolmon  4. Batsükhiin Khayankhyarvaa  5. Tsedendorjiin Bazarsüren  6. Dashzevgiin Ariunaa  (Note: The exact number may be higher, as the provided facts only list some of the athletes.)",
+        "text2sparql": "Mongolia sent 43 athletes to the 1980 Summer Olympics.",
+        "subgraph": "The facts don't contain the answer."
+      },
+      "verdict": {
+        "llm_only": true,
+        "vector_rag": false,
+        "text2sparql": true,
+        "subgraph": false
+      }
+    },
+    {
+      "question": "How many silver medals did Bulgaria win at the 1972 Summer Olympics?",
+      "category": "aggregation",
+      "gold": "10",
+      "answers": {
+        "llm_only": "Bulgaria won 3 silver medals at the 1972 Summer Olympics.",
+        "vector_rag": "Bulgaria won at least 3 silver medals at the 1972 Summer Olympics.",
+        "text2sparql": "Bulgaria won 10 silver medals.",
+        "subgraph": "Bulgaria won 10 silver medals at the 1972 Summer Olympics."
+      },
+      "verdict": {
+        "llm_only": false,
+        "vector_rag": false,
+        "text2sparql": true,
+        "subgraph": true
+      }
+    },
+    {
+      "question": "How many athletes competed in the men's Tug-Of-War at the 1908 Summer Olympics?",
+      "category": "counting",
+      "gold": "40",
+      "answers": {
+        "llm_only": "There were 72 athletes from 5 nations that competed in the men's Tug-Of-War at the 1908 Summer Olympics, divided into 6 teams, however some sources list 8 teams with some teams having fewer than the allowed 8 members per team and a total of around 82 athletes.",
+        "vector_rag": "There were at least 8 athletes: 5 from the United States (Lee Talbott, Arthur Dearborn, John Flanagan, Wesley Coe, Wilbur Burroughs, Bill Horr) and 2 from Great Britain (Edwin Mills, Frederick Humphreys), but the total number is not specified.",
+        "text2sparql": "No data was found.",
+        "subgraph": "The provided facts don't contain the answer."
+      },
+      "verdict": {
+        "llm_only": false,
+        "vector_rag": false,
+        "text2sparql": false,
+        "subgraph": false
+      }
+    },
+    {
+      "question": "How many gold medals has Kenya won in total at the Olympic Games?",
+      "category": "aggregation",
+      "gold": "40",
+      "answers": {
+        "llm_only": "As of my knowledge cutoff in 2023, Kenya has won a total of 35 gold medals at the Olympic Games.",
+        "vector_rag": "The retrieved facts do not contain the total number of gold medals won by Kenya at the Olympic Games. They only mention specific gold medal wins by individual athletes.",
+        "text2sparql": "ERROR: groq API error 429: {\"error\":{\"message\":\"Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01khgw5tpaenqsy6v1mq9xgzxg` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99732, Requested 2346. Please try again in 29m55.392s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n",
+        "subgraph": "ERROR: groq API error 429: {\"error\":{\"message\":\"Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01khgw5tpaenqsy6v1mq9xgzxg` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 99681, Requested 1868. Please try again in 22m18.336s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing\",\"type\":\"tokens\",\"code\":\"rate_limit_exceeded\"}}\n"
+      },
+      "verdict": {
+        "llm_only": false,
+        "vector_rag": false,
+        "text2sparql": false,
+        "subgraph": false
+      }
+    }
+  ]
+}
