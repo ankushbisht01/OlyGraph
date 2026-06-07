@@ -1,0 +1,78 @@
+{
+  "model": "llama-3.3-70b-versatile",
+  "n": 40,
+  "accuracy": {
+    "llm_only": {
+      "aggregation": [
+        0,
+        2
+      ],
+      "factual": [
+        0,
+        2
+      ],
+      "multi-hop": [
+        0,
+        1
+      ],
+      "temporal": [
+        0,
+        1
+      ]
+    },
+    "vector_rag": {
+      "aggregation": [
+        0,
+        2
+      ],
+      "factual": [
+        2,
+        2
+      ],
+      "multi-hop": [
+        1,
+        1
+      ],
+      "temporal": [
+        1,
+        1
+      ]
+    },
+    "text2sparql": {
+      "aggregation": [
+        1,
+        1
+      ],
+      "factual": [
+        2,
+        2
+      ],
+      "multi-hop": [
+        1,
+        1
+      ],
+      "temporal": [
+        1,
+        1
+      ]
+    },
+    "subgraph": {
+      "aggregation": [
+        0,
+        1
+      ],
+      "factual": [
+        2,
+        2
+      ],
+      "multi-hop": [
+        1,
+        1
+      ],
+      "temporal": [
+        1,
+        1
+      ]
+    }
+  }
+}
