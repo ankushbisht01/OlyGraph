@@ -38,3 +38,6 @@ data/external/
 
 # Vector index (regenerate with src/rag/vector_index.py)
 rag_index/
+
+# Eval cache (resumable; regenerate)
+data/eval_cache.json

@@ -1,0 +1,1402 @@
+[
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Karl Scatliffe?",
+  "gold": "193.0",
+  "id": "q000"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Riyadh Yunes?",
+  "gold": "155.0",
+  "id": "q001"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Artur Hovhannisyan?",
+  "gold": "160.0",
+  "id": "q002"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Houssein Djama?",
+  "gold": "180.0",
+  "id": "q003"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Ernest Dong?",
+  "gold": "175.0",
+  "id": "q004"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Kim Myong-Gum?",
+  "gold": "163.0",
+  "id": "q005"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete José Vallejo?",
+  "gold": "165.0",
+  "id": "q006"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Teófilo Diek?",
+  "gold": "152.0",
+  "id": "q007"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Raouya Rouabhia?",
+  "gold": "178.0",
+  "id": "q008"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Vasilina Khandoshka?",
+  "gold": "165.0",
+  "id": "q009"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Asol Slivets?",
+  "gold": "168.0",
+  "id": "q010"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Maryna Shkermankova?",
+  "gold": "161.0",
+  "id": "q011"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Marta Santos?",
+  "gold": "158.0",
+  "id": "q012"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Jansel Ramírez?",
+  "gold": "168.0",
+  "id": "q013"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Elena Mousikou?",
+  "gold": "166.0",
+  "id": "q014"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Anastasiya Malakanava?",
+  "gold": "167.0",
+  "id": "q015"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Ibrahim Shudzandin?",
+  "gold": "175.0",
+  "id": "q016"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Bruce Bayley?",
+  "gold": "175.0",
+  "id": "q017"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Paul Kuété?",
+  "gold": "169.0",
+  "id": "q018"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Laure Ali?",
+  "gold": "176.0",
+  "id": "q019"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Armen Martirosyan?",
+  "gold": "187.0",
+  "id": "q020"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Mourad Benslimani?",
+  "gold": "178.0",
+  "id": "q021"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Kim Gwang-Sok?",
+  "gold": "173.0",
+  "id": "q022"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Delphine Atangana?",
+  "gold": "170.0",
+  "id": "q023"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_height",
+  "question": "What is the height in centimetres of the Olympic athlete Alphonse Matoubela?",
+  "gold": "173.0",
+  "id": "q024"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Étienne Tchakam represent?",
+  "gold": "Cameroon",
+  "id": "q025"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Norm Row represent?",
+  "gold": "Australasia",
+  "id": "q026"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Agathe Ngo Nack represent?",
+  "gold": "Cameroon",
+  "id": "q027"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Samia Hireche represent?",
+  "gold": "Algeria",
+  "id": "q028"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Mihran Jaburyan represent?",
+  "gold": "Armenia",
+  "id": "q029"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Ella Nicholas represent?",
+  "gold": "Cook Islands",
+  "id": "q030"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Dzmitry Natynchyk represent?",
+  "gold": "Belarus",
+  "id": "q031"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Abdel Madjid Slimani represent?",
+  "gold": "Algeria",
+  "id": "q032"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Daniel Godelli represent?",
+  "gold": "Albania",
+  "id": "q033"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Aliaksei Mzhachyk represent?",
+  "gold": "Belarus",
+  "id": "q034"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Otakar Švorčík represent?",
+  "gold": "Bohemia Czechoslovakia",
+  "id": "q035"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Raouf Benabid represent?",
+  "gold": "Algeria",
+  "id": "q036"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Václav Labík-Gregan represent?",
+  "gold": "Bohemia",
+  "id": "q037"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Harry Hauenstein represent?",
+  "gold": "Australasia",
+  "id": "q038"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete An Dandara represent?",
+  "gold": "Cambodia",
+  "id": "q039"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Harry Wozniak represent?",
+  "gold": "Barbados",
+  "id": "q040"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Kahina Saidi represent?",
+  "gold": "Algeria",
+  "id": "q041"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete John Waight represent?",
+  "gold": "Belize",
+  "id": "q042"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Ruslan Sheikhau represent?",
+  "gold": "Belarus",
+  "id": "q043"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Fatimə Alkərəmova represent?",
+  "gold": "Azerbaijan",
+  "id": "q044"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Joseph Kauvai represent?",
+  "gold": "Cook Islands",
+  "id": "q045"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Gaoussou Koné represent?",
+  "gold": "Côte d'Ivoire",
+  "id": "q046"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Abderrahmane Meziane represent?",
+  "gold": "Algeria",
+  "id": "q047"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Marie Gnahoré represent?",
+  "gold": "Côte d'Ivoire",
+  "id": "q048"
+ },
+ {
+  "category": "factual",
+  "template": "athlete_country",
+  "question": "Which country did the Olympic athlete Apolinário de Silveira represent?",
+  "gold": "Angola",
+  "id": "q049"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Poland won in total?",
+  "gold": "138",
+  "id": "q050"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Slovenia won in total?",
+  "gold": "16",
+  "id": "q051"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Belarus won in total?",
+  "gold": "29",
+  "id": "q052"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Ethiopia won in total?",
+  "gold": "23",
+  "id": "q053"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Germany won in total?",
+  "gold": "819",
+  "id": "q054"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Czechoslovakia won in total?",
+  "gold": "82",
+  "id": "q055"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Kazakhstan won in total?",
+  "gold": "15",
+  "id": "q056"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Czechia won in total?",
+  "gold": "52",
+  "id": "q057"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Cameroon won in total?",
+  "gold": "21",
+  "id": "q058"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Ukraine won in total?",
+  "gold": "48",
+  "id": "q059"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Fiji won in total?",
+  "gold": "26",
+  "id": "q060"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has East Germany won in total?",
+  "gold": "406",
+  "id": "q061"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Venezuela won in total?",
+  "gold": "3",
+  "id": "q062"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Islamic Republic of Iran won in total?",
+  "gold": "24",
+  "id": "q063"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Italy won in total?",
+  "gold": "597",
+  "id": "q064"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Uganda won in total?",
+  "gold": "4",
+  "id": "q065"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Luxembourg won in total?",
+  "gold": "3",
+  "id": "q066"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Romania won in total?",
+  "gold": "163",
+  "id": "q067"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Bulgaria won in total?",
+  "gold": "61",
+  "id": "q068"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Denmark won in total?",
+  "gold": "173",
+  "id": "q069"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Serbia won in total?",
+  "gold": "30",
+  "id": "q070"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Austria won in total?",
+  "gold": "124",
+  "id": "q071"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Canada won in total?",
+  "gold": "582",
+  "id": "q072"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Algeria won in total?",
+  "gold": "5",
+  "id": "q073"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_golds",
+  "question": "How many Olympic gold medals has Indonesia won in total?",
+  "gold": "13",
+  "id": "q074"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Croatia won in total?",
+  "gold": "161",
+  "id": "q075"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Colombia won in total?",
+  "gold": "34",
+  "id": "q076"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Botswana won in total?",
+  "gold": "6",
+  "id": "q077"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Cameroon won in total?",
+  "gold": "24",
+  "id": "q078"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Poland won in total?",
+  "gold": "633",
+  "id": "q079"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Peru won in total?",
+  "gold": "15",
+  "id": "q080"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Chile won in total?",
+  "gold": "37",
+  "id": "q081"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Belarus won in total?",
+  "gold": "151",
+  "id": "q082"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Ghana won in total?",
+  "gold": "24",
+  "id": "q083"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Uruguay won in total?",
+  "gold": "76",
+  "id": "q084"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Türkiye won in total?",
+  "gold": "103",
+  "id": "q085"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Puerto Rico won in total?",
+  "gold": "10",
+  "id": "q086"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has South Africa won in total?",
+  "gold": "135",
+  "id": "q087"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Azerbaijan won in total?",
+  "gold": "49",
+  "id": "q088"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Romania won in total?",
+  "gold": "671",
+  "id": "q089"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Ecuador won in total?",
+  "gold": "5",
+  "id": "q090"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Georgia won in total?",
+  "gold": "40",
+  "id": "q091"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Liechtenstein won in total?",
+  "gold": "10",
+  "id": "q092"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Slovakia won in total?",
+  "gold": "83",
+  "id": "q093"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Czechoslovakia won in total?",
+  "gold": "495",
+  "id": "q094"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Unified Team won in total?",
+  "gold": "291",
+  "id": "q095"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Indonesia won in total?",
+  "gold": "49",
+  "id": "q096"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Bulgaria won in total?",
+  "gold": "357",
+  "id": "q097"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Haiti won in total?",
+  "gold": "6",
+  "id": "q098"
+ },
+ {
+  "category": "aggregation",
+  "template": "country_total_medals",
+  "question": "How many Olympic medals (of any colour) has Luxembourg won in total?",
+  "gold": "7",
+  "id": "q099"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Violeta Ninova win an Olympic medal?",
+  "gold": "Rowing",
+  "id": "q100"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Henk van Heuckelum win an Olympic medal?",
+  "gold": "Football",
+  "id": "q101"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Anke Nothnagel win an Olympic medal?",
+  "gold": "Canoe Sprint",
+  "id": "q102"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Diego Hypólito win an Olympic medal?",
+  "gold": "Artistic Gymnastics",
+  "id": "q103"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Juan Carlos Lemus win an Olympic medal?",
+  "gold": "Boxing",
+  "id": "q104"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Frederich Cepeda win an Olympic medal?",
+  "gold": "Baseball",
+  "id": "q105"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Vladimír Haber win an Olympic medal?",
+  "gold": "Handball",
+  "id": "q106"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Guilherme Rodrigues win an Olympic medal?",
+  "gold": "Basketball",
+  "id": "q107"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Heike Lehmann win an Olympic medal?",
+  "gold": "Volleyball",
+  "id": "q108"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Vicente Lenílson win an Olympic medal?",
+  "gold": "Athletics",
+  "id": "q109"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Pavel Patera win an Olympic medal?",
+  "gold": "Ice Hockey",
+  "id": "q110"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Iryna Kurachkina win an Olympic medal?",
+  "gold": "Wrestling",
+  "id": "q111"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Louis Finet win an Olympic medal?",
+  "gold": "Equestrian Vaulting",
+  "id": "q112"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Isabel Swan win an Olympic medal?",
+  "gold": "Sailing",
+  "id": "q113"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Isidoro Ibarra win an Olympic medal?",
+  "gold": "Hockey",
+  "id": "q114"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Albert Bosquet win an Olympic medal?",
+  "gold": "Shooting",
+  "id": "q115"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Juan Pedro Gutiérrez win an Olympic medal?",
+  "gold": "Basketball",
+  "id": "q116"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Louis Van Tilt win an Olympic medal?",
+  "gold": "Shooting",
+  "id": "q117"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Rangel Gerovski win an Olympic medal?",
+  "gold": "Wrestling",
+  "id": "q118"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Jiří Kavan win an Olympic medal?",
+  "gold": "Handball",
+  "id": "q119"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Manfred Zapf win an Olympic medal?",
+  "gold": "Football",
+  "id": "q120"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Marek Malík win an Olympic medal?",
+  "gold": "Ice Hockey",
+  "id": "q121"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Li Gwang-Sik win an Olympic medal?",
+  "gold": "Boxing",
+  "id": "q122"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Ľudovít Cvetler win an Olympic medal?",
+  "gold": "Football",
+  "id": "q123"
+ },
+ {
+  "category": "multi-hop",
+  "template": "medal_sport",
+  "question": "In which sport did the Olympian Léon Darrien win an Olympic medal?",
+  "gold": "Artistic Gymnastics",
+  "id": "q124"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1948 Winter Olympics held?",
+  "gold": "Switzerland",
+  "id": "q125"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1936 Winter Olympics held?",
+  "gold": "Germany",
+  "id": "q126"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1912 Summer Olympics held?",
+  "gold": "Sweden",
+  "id": "q127"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1900 Summer Olympics held?",
+  "gold": "France",
+  "id": "q128"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 2004 Summer Olympics held?",
+  "gold": "Greece",
+  "id": "q129"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1980 Winter Olympics held?",
+  "gold": "United States",
+  "id": "q130"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1960 Winter Olympics held?",
+  "gold": "United States",
+  "id": "q131"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 2012 Summer Olympics held?",
+  "gold": "Great Britain",
+  "id": "q132"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1976 Summer Olympics held?",
+  "gold": "Canada",
+  "id": "q133"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 2010 Winter Olympics held?",
+  "gold": "Canada",
+  "id": "q134"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1988 Winter Olympics held?",
+  "gold": "Canada",
+  "id": "q135"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1988 Summer Olympics held?",
+  "gold": "Republic of Korea",
+  "id": "q136"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1920 Summer Olympics held?",
+  "gold": "Belgium",
+  "id": "q137"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1976 Winter Olympics held?",
+  "gold": "Austria",
+  "id": "q138"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1996 Summer Olympics held?",
+  "gold": "United States",
+  "id": "q139"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1908 Summer Olympics held?",
+  "gold": "Great Britain",
+  "id": "q140"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1984 Winter Olympics held?",
+  "gold": "Yugoslavia",
+  "id": "q141"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1924 Winter Olympics held?",
+  "gold": "France",
+  "id": "q142"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 2022 Winter Olympics held?",
+  "gold": "People's Republic of China",
+  "id": "q143"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1916 Summer Olympics held?",
+  "gold": "Germany",
+  "id": "q144"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 2006 Winter Olympics held?",
+  "gold": "Italy",
+  "id": "q145"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1998 Winter Olympics held?",
+  "gold": "Japan",
+  "id": "q146"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 2014 Winter Olympics held?",
+  "gold": "Russian Federation",
+  "id": "q147"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1992 Summer Olympics held?",
+  "gold": "Spain",
+  "id": "q148"
+ },
+ {
+  "category": "multi-hop",
+  "template": "host_country",
+  "question": "In which country was the 1924 Summer Olympics held?",
+  "gold": "France",
+  "id": "q149"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Martti Uosikkinen compete?",
+  "gold": "3",
+  "id": "q150"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Dwight Phillips compete?",
+  "gold": "2",
+  "id": "q151"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Ivan Lund compete?",
+  "gold": "4",
+  "id": "q152"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Anthony Dean compete?",
+  "gold": "2",
+  "id": "q153"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Caroline Seger compete?",
+  "gold": "4",
+  "id": "q154"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Ali Özdemir compete?",
+  "gold": "2",
+  "id": "q155"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Hugo Dollheiser compete?",
+  "gold": "2",
+  "id": "q156"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Carl Lewis compete?",
+  "gold": "4",
+  "id": "q157"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Frode Andresen compete?",
+  "gold": "3",
+  "id": "q158"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Yuliya Ostapchuk compete?",
+  "gold": "3",
+  "id": "q159"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Hugo d'Assunção compete?",
+  "gold": "2",
+  "id": "q160"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did María Teresa Ramírez compete?",
+  "gold": "2",
+  "id": "q161"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Gabriel Sempé compete?",
+  "gold": "3",
+  "id": "q162"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Tadeusz Friedrich compete?",
+  "gold": "3",
+  "id": "q163"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Eugeniusz Lewacki compete?",
+  "gold": "2",
+  "id": "q164"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Atheyna Bylon compete?",
+  "gold": "2",
+  "id": "q165"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Gong Xiaobin compete?",
+  "gold": "2",
+  "id": "q166"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Mario Pestano compete?",
+  "gold": "3",
+  "id": "q167"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Manfred Hinze compete?",
+  "gold": "2",
+  "id": "q168"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Han Gyeong-Tae compete?",
+  "gold": "2",
+  "id": "q169"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Remco Pielstroom compete?",
+  "gold": "2",
+  "id": "q170"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Hassan Rangraz compete?",
+  "gold": "2",
+  "id": "q171"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Susen Tiedtke compete?",
+  "gold": "2",
+  "id": "q172"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Auguste Broos compete?",
+  "gold": "2",
+  "id": "q173"
+ },
+ {
+  "category": "temporal",
+  "template": "games_count",
+  "question": "In how many different editions of the Olympic Games did Thomas Essomba compete?",
+  "gold": "2",
+  "id": "q174"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Olle Lanner first compete at the Olympic Games?",
+  "gold": "1908",
+  "id": "q175"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Zuzana Doležalová first compete at the Olympic Games?",
+  "gold": "2010",
+  "id": "q176"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did André Marie first compete at the Olympic Games?",
+  "gold": "1948",
+  "id": "q177"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Michel Fontaine first compete at the Olympic Games?",
+  "gold": "1972",
+  "id": "q178"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Mahmoud Houda first compete at the Olympic Games?",
+  "gold": "1924",
+  "id": "q179"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Shauna Rohbock first compete at the Olympic Games?",
+  "gold": "2006",
+  "id": "q180"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Ku Wai Ming first compete at the Olympic Games?",
+  "gold": "1992",
+  "id": "q181"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Eduardo Toro first compete at the Olympic Games?",
+  "gold": "1936",
+  "id": "q182"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Horia Pietraru first compete at the Olympic Games?",
+  "gold": "1936",
+  "id": "q183"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Walter White first compete at the Olympic Games?",
+  "gold": "1924",
+  "id": "q184"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Éva Erdős first compete at the Olympic Games?",
+  "gold": "1996",
+  "id": "q185"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Mihail Petrov first compete at the Olympic Games?",
+  "gold": "1980",
+  "id": "q186"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Alejandro Rojas first compete at the Olympic Games?",
+  "gold": "1984",
+  "id": "q187"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Greg Barton first compete at the Olympic Games?",
+  "gold": "1984",
+  "id": "q188"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Soo Beng Kiang first compete at the Olympic Games?",
+  "gold": "1992",
+  "id": "q189"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Grégory Carraz first compete at the Olympic Games?",
+  "gold": "2004",
+  "id": "q190"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Joaquín first compete at the Olympic Games?",
+  "gold": "1980",
+  "id": "q191"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Francisco Cuque first compete at the Olympic Games?",
+  "gold": "1968",
+  "id": "q192"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Georg Kröder first compete at the Olympic Games?",
+  "gold": "1912",
+  "id": "q193"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did David Chiono first compete at the Olympic Games?",
+  "gold": "1984",
+  "id": "q194"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Wolfram Wuttke first compete at the Olympic Games?",
+  "gold": "1988",
+  "id": "q195"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Osama El-Saeid first compete at the Olympic Games?",
+  "gold": "2020",
+  "id": "q196"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Osmo Juntto first compete at the Olympic Games?",
+  "gold": "1952",
+  "id": "q197"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Jorge Pessoa first compete at the Olympic Games?",
+  "gold": "1932",
+  "id": "q198"
+ },
+ {
+  "category": "temporal",
+  "template": "first_year",
+  "question": "In which year did Olaf Johannessen first compete at the Olympic Games?",
+  "gold": "1924",
+  "id": "q199"
+ }
+]
