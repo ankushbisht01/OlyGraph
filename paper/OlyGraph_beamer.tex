@@ -1,0 +1,278 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme[progressbar=frametitle,sectionpage=progressbar,numbering=fraction]{metropolis}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{appendixnumberbeamer}
+\graphicspath{{figures/}}
+
+% --- OlyGraph brand colours -------------------------------------------------
+\definecolor{NavyOly}{HTML}{1F3A5F}
+\definecolor{GoldOly}{HTML}{E8A33D}
+\definecolor{GreenOly}{HTML}{2E8B57}
+\definecolor{InkOly}{HTML}{222222}
+\setbeamercolor{frametitle}{bg=NavyOly,fg=white}
+\setbeamercolor{progress bar}{fg=GoldOly,bg=NavyOly!20}
+\setbeamercolor{title separator}{fg=GoldOly}
+\setbeamercolor{alerted text}{fg=GoldOly!85!black}
+\setbeamercolor{normal text}{fg=InkOly}
+\setbeamercolor{section title}{fg=NavyOly}
+\setbeamercolor{progress bar in section page}{fg=GoldOly,bg=NavyOly!20}
+\metroset{block=fill}
+
+\newcommand{\good}[1]{\textbf{\color{GreenOly}#1}}
+
+\title{OlyGraph}
+\subtitle{Knowledge Graphs for LLM Knowledge Enhancement\\ \normalsize An Olympic Games case study}
+\author{Ankush Bisht}
+\date{2026}
+\titlegraphic{\hfill}
+
+\begin{document}
+
+% ===================== TITLE =====================
+{\setbeamercolor{background canvas}{bg=NavyOly}
+\setbeamercolor{normal text}{fg=white}
+\setbeamercolor{title}{fg=GoldOly}
+\setbeamercolor{subtitle}{fg=white}
+\setbeamercolor{author}{fg=white}
+\setbeamercolor{date}{fg=GoldOly}
+\begin{frame}[plain]
+  \titlepage
+\end{frame}}
+
+\begin{frame}{Outline}
+  \setbeamertemplate{section in toc}[sections numbered]
+  \tableofcontents[hideallsubsections]
+\end{frame}
+
+% ===================== INTRODUCTION & MOTIVATION =====================
+\section{Introduction \& Motivation}
+
+\begin{frame}{The problem: LLMs know a lot, but not everything}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      Large Language Models are fluent, but as knowledge stores they:
+      \begin{itemize}
+        \item \alert{hallucinate} long-tail facts they never memorised;
+        \item cannot do \alert{exact aggregation} (counts, totals, rankings);
+        \item give \alert{no provenance} — you cannot verify the answer.
+      \end{itemize}
+      \vspace{0.4em}
+      \textbf{Knowledge Graphs} offer the opposite: structured, verifiable,
+      queryable facts with explicit relationships.
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{block}{Research question}
+        Does grounding an LLM in a knowledge graph improve factual question
+        answering --- and \emph{which} grounding method works best?
+      \end{block}
+      \begin{alertblock}{Case study}
+        The \textbf{Olympic Games}: rich entities, relationships, counts and
+        120+ years of history.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Why a knowledge graph, and why Olympic data?}
+  \begin{itemize}
+    \item Olympic questions span every hard case: \emph{factual} (who/what),
+          \emph{aggregation} (how many medals), \emph{multi-hop} (which sport, which host),
+          and \emph{temporal} (across which Games).
+    \item A bare LLM handles famous facts but fails on the \alert{long tail} --- the
+          155{,}000 mostly-obscure athletes --- and cannot count reliably.
+    \item A knowledge graph makes these answerable \emph{and} verifiable, and lets us
+          \alert{measure} exactly where grounding helps.
+  \end{itemize}
+\end{frame}
+
+% ===================== OBJECTIVES / CONTRIBUTIONS =====================
+\section{Objectives \& Contributions}
+
+\begin{frame}{Contributions}
+  \begin{enumerate}
+    \item \textbf{OlyGraph ontology} --- an OWL model centred on an \alert{n-ary
+          Participation} node; reuses schema.org / FOAF; SHACL-validated.
+    \item \textbf{A 3.36-million-triple Linked Open Data KG} built from Olympedia and
+          linked to \alert{Wikidata}, served from Apache Jena Fuseki.
+    \item \textbf{Live, free public deployment} --- ontology on Vercel, SPARQL endpoint
+          on a Hugging Face Space (no cost, no credit card).
+    \item \textbf{Four KG-RAG methods} over a common, provider-agnostic interface.
+    \item \textbf{A 200-question KG-grounded benchmark} + reproducible evaluation that
+          isolates \emph{where} and \emph{why} KG grounding helps.
+  \end{enumerate}
+\end{frame}
+
+% ===================== METHODOLOGY / ARCHITECTURE =====================
+\section{Methodology \& Architecture}
+
+\begin{frame}{System architecture}
+  \centering
+  \includegraphics[width=0.96\textwidth]{architecture.png}\\[0.3em]
+  {\footnotesize Olympedia $\to$ ETL $\to$ a 3.36M-triple KG (Fuseki), governed by the
+  ontology, linked to Wikidata, powering four RAG methods and the evaluation.}
+\end{frame}
+
+\begin{frame}{The OlyGraph ontology --- n-ary Participation}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \centering\includegraphics[width=\textwidth]{ontology_model.png}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}
+        \item 12 classes, 38 properties; reuses schema.org / FOAF.
+        \item One \alert{Participation} ties \emph{athlete $\times$ event $\times$ Games
+              $\times$ NOC $\times$ medal}.
+        \item So every medal is attributed to the right event \emph{and} edition.
+        \item Validated with a reasoner + \textbf{SHACL} shapes.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Four question-answering methods}
+  \centering
+  \includegraphics[width=0.94\textwidth]{rag_methods.png}\\[0.3em]
+  {\footnotesize A shared interface; the LLM is provider-agnostic (these results run
+  \alert{free} on Groq). \texttt{text-to-SPARQL} and \texttt{subgraph} query OlyGraph;
+  \texttt{vector-RAG} uses dense Hugging-Face embeddings.}
+\end{frame}
+
+% ===================== RESULTS =====================
+\section{Results}
+
+\begin{frame}{Ontology quality vs.\ reference vocabularies}
+  \begin{columns}[c]
+    \begin{column}{0.62\textwidth}
+      \centering\includegraphics[width=\textwidth]{ontology_metrics.png}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \begin{itemize}
+        \item Highest \alert{Relationship Richness} among domain ontologies.
+        \item \alert{100\%} class disjointness (others $\le$4\%).
+        \item \textbf{0 critical} OOPS! pitfalls.
+        \item \textbf{100\%} competency-question coverage.
+        \item Only one with \texttt{owl:sameAs} links to the LOD cloud.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The knowledge graph at scale}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \centering\includegraphics[width=\textwidth]{kg_scale.png}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \begin{block}{OlyGraph}
+        \textbf{3{,}357{,}727} triples\\
+        155{,}861 athletes \;\textbullet\; 315{,}123 participations\\
+        7{,}397 events \;\textbullet\; 64 Games \;\textbullet\; 234 NOCs\\
+        \alert{376} \texttt{owl:sameAs} links to Wikidata
+      \end{block}
+      SHACL-conformant; served from Apache Jena Fuseki with a public SPARQL endpoint.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{OlyGraph vs.\ a peer Olympic knowledge graph}
+  \centering
+  \includegraphics[width=0.95\textwidth]{kg_compare.png}\\[0.4em]
+  {\footnotesize Versus the wallscope Olympic KG: \alert{larger}, \alert{fully typed}
+  (100\% vs 34\%), and the \alert{only one interlinked} to the LOD cloud (376 vs 0).}
+\end{frame}
+
+\begin{frame}{Headline result: KG grounding beats the bare LLM}
+  \centering
+  \includegraphics[width=0.85\textwidth]{rag_results.png}\\[0.2em]
+  {\footnotesize Groq \texttt{llama-3.1-8b}, 100 questions. \texttt{text-to-SPARQL} also
+  writes valid SPARQL \alert{97\%} of the time (executes 91\%).}
+\end{frame}
+
+\begin{frame}{Where each method wins --- and why}
+  \centering
+  \rowcolors{2}{}{}
+  \begin{tabular}{l c c}
+    \toprule
+    \textbf{Method} & \textbf{Factual} & \textbf{Aggregation}\\
+                    & \footnotesize(obscure athletes) & \footnotesize(medal counts)\\
+    \midrule
+    \rowcolor{GoldOly!25}\textbf{text-to-SPARQL} (KG) & \good{100\%} & \good{66\%}\\
+    vector-RAG (dense embeddings)   & 86\% & 0\%\\
+    subgraph (KG, $k$-hop)          & 76\% & 12\%\\
+    LLM-only (no KG)                & \textbf{0\%} & \textbf{0\%}\\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.8em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Long-tail facts}
+        Every KG method beats the LLM, which scores \alert{0\%} --- it never memorised
+        obscure athletes (and abstains rather than fabricating).
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{Aggregation needs structure}
+        \emph{Only} \texttt{text-to-SPARQL} can count --- retrieval surfaces facts but
+        \alert{cannot aggregate} them.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ===================== CONCLUSION =====================
+\section{Conclusion}
+
+\begin{frame}{Conclusion}
+  \begin{itemize}
+    \item Knowledge-graph grounding \alert{substantially improves} factual and aggregation
+          QA over both a bare LLM and vanilla vector-RAG.
+    \item \textbf{Structured query} (text-to-SPARQL) is essential for aggregation ---
+          retrieval methods \emph{cannot count}.
+    \item A small, well-engineered KG, linked to the LOD cloud and deployed for free,
+          measurably enhances an LLM's reliability and adds \alert{provenance}.
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{block}{Future work}
+    Complete the full 200-question, multi-model evaluation (70B / Claude); hybrid
+    retrieval~+~SPARQL; extend OlyGraph to further domains.
+  \end{block}
+  \vspace{0.4em}
+  {\footnotesize Ontology:~\url{https://olympic-data-knowledge-graph.vercel.app} \quad
+   SPARQL:~\url{https://ankush0106-olympic-kg-sparql.hf.space/olympics/sparql}}
+\end{frame}
+
+{\setbeamercolor{background canvas}{bg=NavyOly}
+\setbeamercolor{normal text}{fg=white}
+\begin{frame}[plain]
+  \centering
+  {\color{GoldOly}\Huge\textbf{Thank you}}\\[1em]
+  {\color{white}\large Questions?}\\[1.5em]
+  {\color{white}\footnotesize OlyGraph --- Knowledge Graphs for LLM Knowledge Enhancement}
+\end{frame}}
+
+% ===================== REFERENCES =====================
+\appendix
+\begin{frame}[allowframebreaks]{References}
+  \footnotesize
+  \begin{thebibliography}{9}
+    \bibitem{olympedia} J.~Cheng. \emph{Olympic Historical Dataset from Olympedia.org}.
+      Kaggle, 2023.
+    \bibitem{ontoqa} S.~Tartir et al. \emph{OntoQA: Metric-Based Ontology Quality Analysis}.
+      IEEE ICDM Workshop, 2005.
+    \bibitem{oops} M.~Poveda-Villal\'on et al. \emph{OOPS! (OntOlogy Pitfall Scanner!)}.
+      Int. J. Semantic Web Inf. Syst., 2014.
+    \bibitem{zaveri} A.~Zaveri et al. \emph{Quality Assessment for Linked Data: A Survey}.
+      Semantic Web Journal, 2016.
+    \bibitem{wallscope} Wallscope. \emph{olympics-rdf}: 120 years of Olympic data as RDF.
+      \url{https://github.com/wallscope/olympics-rdf}.
+    \bibitem{sbert} N.~Reimers and I.~Gurevych. \emph{Sentence-BERT}. EMNLP, 2019.
+    \bibitem{fuseki} Apache Software Foundation. \emph{Apache Jena Fuseki}.
+      \url{https://jena.apache.org/}.
+    \bibitem{wikidata} D.~Vrande\v{c}i\'c and M.~Kr\"otzsch. \emph{Wikidata: A Free
+      Collaborative Knowledgebase}. CACM, 2014.
+  \end{thebibliography}
+\end{frame}
+
+\end{document}

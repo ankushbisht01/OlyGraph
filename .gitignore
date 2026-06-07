@@ -41,3 +41,14 @@ rag_index/
 
 # Eval cache (resumable; regenerate)
 data/eval_cache.json
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.nav
+paper/*.snm
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.vrb

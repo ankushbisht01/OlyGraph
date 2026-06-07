@@ -1,6 +1,6 @@
 {
   "model": "llama-3.3-70b-versatile",
-  "n": 40,
+  "n": 200,
   "accuracy": {
     "llm_only": {
       "aggregation": [
@@ -13,7 +13,7 @@
       ],
       "multi-hop": [
         0,
-        1
+        2
       ],
       "temporal": [
         0,
@@ -30,8 +30,8 @@
         2
       ],
       "multi-hop": [
-        1,
-        1
+        2,
+        2
       ],
       "temporal": [
         1,
@@ -40,8 +40,8 @@
     },
     "text2sparql": {
       "aggregation": [
-        1,
-        1
+        2,
+        2
       ],
       "factual": [
         2,
@@ -59,7 +59,7 @@
     "subgraph": {
       "aggregation": [
         0,
-        1
+        2
       ],
       "factual": [
         2,

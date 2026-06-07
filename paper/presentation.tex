@@ -1,0 +1,604 @@
+\documentclass{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usetikzlibrary{shapes.geometric, arrows, positioning, shadows}
+
+% Define colors matching OlyGraph palette
+\definecolor{olyNavy}{HTML}{1F3A5F}
+\definecolor{olyGold}{HTML}{E8A33D}
+\definecolor{olyInk}{HTML}{222222}
+\definecolor{olyMuted}{HTML}{9AA0A6}
+\definecolor{olyLight}{HTML}{F0F2F5}
+\definecolor{olyWhite}{HTML}{FFFFFF}
+
+% Set Beamer Colors
+\setbeamercolor{palette primary}{bg=olyNavy,fg=olyWhite}
+\setbeamercolor{palette secondary}{bg=olyGold,fg=olyInk}
+\setbeamercolor{palette tertiary}{bg=olyNavy,fg=olyWhite}
+\setbeamercolor{palette quaternary}{bg=olyNavy,fg=olyWhite}
+\setbeamercolor{structure}{fg=olyNavy}
+\setbeamercolor{titlelike}{parent=structure,fg=olyNavy}
+\setbeamercolor{block title}{bg=olyNavy,fg=olyWhite}
+\setbeamercolor{block body}{bg=olyLight,fg=olyInk}
+\setbeamercolor{block title alerted}{bg=red!70!black,fg=olyWhite}
+\setbeamercolor{block body alerted}{bg=red!10,fg=olyInk}
+\setbeamercolor{block title example}{bg=green!50!black,fg=olyWhite}
+\setbeamercolor{block body example}{bg=green!10,fg=olyInk}
+
+% TikZ Styles
+\tikzset{
+  box/.style={rectangle, rounded corners, minimum width=2.0cm, minimum height=0.8cm, text centered, draw=olyNavy, fill=olyLight, drop shadow, thick, font=\small},
+  arrow/.style={thick,->,>=stealth,color=olyNavy},
+  database/.style={cylinder, cylinder uses custom fill, cylinder body fill=olyGold!20, cylinder end fill=olyGold!40, shape border rotate=90, draw=olyNavy, minimum width=1.1cm, minimum height=1.1cm, drop shadow, thick, font=\small}
+}
+
+% Listins setup for SPARQL
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  columns=fullflexible,
+  breaklines=true,
+  backgroundcolor=\color{olyLight},
+  frame=single,
+  rulecolor=\color{olyMuted},
+  keywordstyle=\color{blue},
+  commentstyle=\color{gray},
+  stringstyle=\color{purple}
+}
+
+\title[OlyGraph]{OlyGraph: A Knowledge Graph and Data Engineering Framework for Olympics Analytics}
+\subtitle{Enhancing Large Language Models with Structured Domain Knowledge}
+\author{Ankush Bisht}
+\institute{Olympic LOD Project}
+\date{June 2026}
+
+\begin{document}
+
+% Slide 1: Title
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% Slide 2: Outline
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+\section{Motivation \& Problem Statement}
+
+% Slide 3: Motivation
+\begin{frame}{Motivation: The Gaps in Parametric LLMs}
+  \label{slide:motivation}
+  \begin{block}{The Factual "Long-Tail" Gap}
+    \begin{itemize}
+      \item Large Language Models (LLMs) are fluent but hallucinate obscure factual details.
+      \item Example: Who is \textit{A. G. Kruger}? A 0\% accuracy baseline on parametric models.
+    \end{itemize}
+  \end{block}
+  
+  \begin{block}{The Aggregation \& Counting Failure}
+    \begin{itemize}
+      \item Dense Vector-RAG retrieval methods surface isolated text blocks.
+      \item They \textbf{cannot count} or aggregate facts over groups (e.g., "How many medals has Kenya won in total?").
+      \item Counting requires executing queries over structured database relations.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% Slide 4: System Architecture
+\begin{frame}{OlyGraph System Architecture}
+  \label{slide:architecture}
+  \centering
+  \begin{tikzpicture}[node distance=1.2cm, auto, scale=0.8, every node/.style={transform shape}]
+    % Nodes
+    \node (raw) [box, fill=olyMuted!20, text=olyInk] {\hyperlink{slide:kg_const}{\textbf{Raw CSVs}}};
+    \node (etl) [box, right=of raw] {\hyperlink{slide:kg_const}{\textbf{ETL (rdflib)}}};
+    \node (kg) [database, right=of etl] {\hyperlink{slide:kg_scale}{\textbf{Fuseki KG}}};
+    \node (rag) [box, below=of kg, fill=olyGold, text=olyInk] {\hyperlink{slide:rag_methods}{\textbf{RAG Interface}}};
+    \node (user) [box, left=of rag, fill=olyMuted, text=white] {\hyperlink{slide:rag_results}{\textbf{User Query}}};
+    \node (wd) [box, above=of etl, fill=purple!10, text=purple!80!black] {\hyperlink{slide:kg_scale}{\textbf{Wikidata}}};
+    \node (ont) [box, below=of etl, fill=olyGold!20, text=olyNavy] {\hyperlink{slide:ontology}{\textbf{Ontology}}};
+    
+    % Connections
+    \draw [arrow] (raw) -- (etl);
+    \draw [arrow] (etl) -- node[above, scale=0.8] {RDF/SHACL} (kg);
+    \draw [arrow] (kg) -- (rag);
+    \draw [arrow] (user) -- (rag);
+    \draw [arrow] (rag) -- (user);
+    \draw [arrow, <->] (etl) -- node[right, scale=0.8] {sameAs} (wd);
+    \draw [arrow, dashed] (ont) -- (etl);
+    \draw [arrow, dashed] (ont) -| (kg);
+  \end{tikzpicture}
+  \vspace{0.2cm}
+  \begin{center}
+    \scriptsize{Interactive Figure: Click on nodes to jump to detailed sections.}
+  \end{center}
+\end{frame}
+
+\section{Ontology Design \& Quality}
+
+% Slide 5: Ontology Design
+\begin{frame}{Core Data Model: n-ary Participation Relation}
+  \label{slide:ontology}
+  \centering
+  \begin{tikzpicture}[node distance=1.8cm, auto, scale=0.8, every node/.style={transform shape}]
+    % Central relation node
+    \node (part) [box, fill=olyGold, text=olyInk, minimum width=3cm] {\textbf{oly:Participation}};
+    
+    % Spoke nodes with step-by-step uncovering
+    \uncover<2->{
+      \node (ath) [box, left=of part] {\textbf{oly:Athlete}};
+      \draw [arrow] (part) -- node[above, scale=0.8] {athlete} (ath);
+    }
+    
+    \uncover<3->{
+      \node (ev) [box, right=of part] {\textbf{oly:Event}};
+      \draw [arrow] (part) -- node[above, scale=0.8] {event} (ev);
+    }
+    
+    \uncover<4->{
+      \node (games) [box, above=of part] {\textbf{oly:OlympicGames}};
+      \draw [arrow] (part) -- node[left, scale=0.8] {games} (games);
+    }
+    
+    \uncover<5->{
+      \node (noc) [box, below=of part] {\textbf{oly:NOC}};
+      \draw [arrow] (part) -- node[left, scale=0.8] {noc} (noc);
+    }
+    
+    \uncover<6->{
+      \node (med) [box, below=of ath, fill=red!10, text=red!80!black] {\textbf{oly:Medal}};
+      \draw [arrow] (part) -- node[below left, scale=0.8] {medal} (med);
+    }
+  \end{tikzpicture}
+  
+  \vspace{0.3cm}
+  \begin{itemize}
+    \item<1-> \textbf{Central Modeling Challenge:} A standard triple \textit{(Athlete, wonMedal, Medal)} fails to capture which Games or event the medal belongs to.
+    \item<6-> \textbf{Solution:} The n-ary \texttt{oly:Participation} class aggregates athlete, event, edition, NOC, and result details.
+  \end{itemize}
+\end{frame}
+
+% Slide 6: Design Principles
+\begin{frame}{Ontology Design Principles}
+  \begin{block}{Vocabulary Reuse (Interoperability)}
+    Reuses standardized namespaces to align with LOD best practices:
+    \begin{itemize}
+      \item \texttt{schema:Person} and \texttt{foaf:Person} as superclasses of \texttt{oly:Athlete}.
+      \item \texttt{schema:SportsEvent} as superclass of \texttt{oly:Event}.
+      \item \texttt{skos:Concept} and W3C Time namespaces.
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{Linked Open Data Native}
+    Includes schema-level interlinking:
+    \begin{itemize}
+      \item Declares \texttt{owl:sameAs} links mapping concepts directly to Wikidata.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% Slide 7: Ontology Metrics Math
+\begin{frame}{Ontology Quality Metrics (OntoQA)}
+  \label{slide:ont_eval}
+  To evaluate structural richness, we use Tartir et al. (2005) metrics:
+  
+  \begin{block}{Relationship Richness ($RR$)}
+    Measures the density of non-inheritance relations relative to class hierarchy:
+    \begin{equation*}
+      RR = \frac{|P|}{|P| + |H|}
+    \end{equation*}
+    where $P$ is the set of object/datatype properties, and $H$ is subclass relationships.
+  \end{block}
+  
+  \begin{block}{Attribute Richness ($AR$)}
+    Measures the volume of data descriptors per class:
+    \begin{equation*}
+      AR = \frac{|D|}{|C|}
+    \end{equation*}
+    where $D$ represents datatype properties, and $C$ is the set of classes.
+  \end{block}
+\end{frame}
+
+% Slide 8: Ontology Comparative Table
+\begin{frame}{Ontology Comparison vs. Peers}
+  \begin{table}
+    \centering
+    \scriptsize
+    \begin{tabular}{lccccc}
+      \toprule
+      Metric & \textbf{OlyGraph (Ours)} & BBC Sport & DBpedia & schema.org & FOAF \\
+      \midrule
+      Triples & 326 & 509 & 34,680 & 17,949 & 631 \\
+      Classes & 12 & 28 & 790 & 1,010 & 15 \\
+      Obj. Properties & 23 & 46 & 1,172 & 865 & 35 \\
+      Data Properties & 15 & 2 & 1,857 & 811 & 27 \\
+      \textbf{Rel. Richness (RR)} & \textbf{0.719} & 0.687 & 0.590 & 0.467 & 0.778 \\
+      \textbf{Attr. Richness (AR)} & \textbf{1.250} & 0.071 & 2.351 & 0.803 & 1.800 \\
+      Disjointness & \textbf{100\%} & 0\% & 4\% & <1\% & 27\% \\
+      \bottomrule
+    \end{tabular}
+    \caption{OntoQA structural comparison vs. reference vocabularies.}
+  \end{table}
+  
+  \begin{itemize}
+    \item \textbf{High RR (0.719):} Reflects a highly interconnected graph rather than a simple taxonomy tree.
+    \item \textbf{100\% Disjointness:} All 12 classes are declared mutually disjoint, ensuring perfect consistency for semantic reasoners.
+  \end{itemize}
+\end{frame}
+
+% Slide 9: OOPS report
+\begin{frame}{OOPS! Scan \& Logical Validation}
+  \begin{block}{OOPS! Pitfall Scan Results}
+    \begin{itemize}
+      \item \textbf{Critical Pitfalls:} 0
+      \item \textbf{Important Pitfalls:} 2 (P34 Untyped Class, P35 Untyped Property)
+      \item \textbf{Minor Pitfalls:} 2 (P08 Missing Annotations, P13 Inverse Relationships)
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{Vocabulary Reuse Justification}
+    \begin{itemize}
+      \item The Important warnings occur on the 7 reused external classes (e.g., \texttt{schema:Person}).
+      \item These terms are typed and annotated in their original vocabularies; re-declaring them locally is an anti-pattern.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% Slide 10: Competency Questions
+\begin{frame}{Competency Questions (CQ) Coverage}
+  We validated the ontology against 12 Competency Questions (Grüninger \& Fox):
+  \begin{table}
+    \centering
+    \footnotesize
+    \begin{tabular}{lll}
+      \toprule
+      ID & Category & Target Query \\
+      \midrule
+      CQ01--03 & Factual & Athlete details, host cities, game editions \\
+      CQ04--06 & Aggregation & Total NOC medals, maximum tallies, athlete counts \\
+      CQ07--09 & Multi-Hop & Host country medalists, sports career, dual season golds \\
+      CQ10--12 & Temporal & Career spans, decade-wise trends, consecutive editions \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \begin{itemize}
+    \item \textbf{Coverage:} 100\% (12/12) of CQs are expressible and answerable via SPARQL queries over the populated KG.
+  \end{itemize}
+\end{frame}
+
+\section{Knowledge Graph Construction \& Scale}
+
+% Slide 11: KG Construction
+\begin{frame}{KG Construction \& ETL Pipeline}
+  \label{slide:kg_const}
+  The ETL pipeline parses historical datasets into a compliant graph:
+  \begin{itemize}
+    \item \textbf{Source Data:} Olympedia historical dataset (CC0).
+    \item \textbf{Processing Engine:} Custom Python mapping ETL built with \texttt{rdflib}.
+    \item \textbf{Deduplication:} Resolved 0.8\% of duplicate raw rows to comply with SHACL constraints.
+    \item \textbf{Output Serialization:} Streamed to N-Triples (\texttt{.nt}) for database loading.
+  \end{itemize}
+\end{frame}
+
+% Slide 12: KG Scale
+\begin{frame}{Knowledge Graph Scale \& Stats}
+  \label{slide:kg_scale}
+  The generated KG forms a dense representation of Olympic history:
+  \begin{columns}
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Scale Metrics}
+        \begin{itemize}
+          \item \textbf{Total Triples:} 3,357,727
+          \item \textbf{Athletes:} 155,861
+          \item \textbf{Participations:} 315,123
+          \item \textbf{Events:} 7,397
+          \item \textbf{NOCs:} 234
+          \item \textbf{Host Cities:} 45
+        \end{itemize}
+      \end{block}
+    \end{column}
+    
+    \begin{column}{0.5\textwidth}
+      \begin{block}{Fact Verification}
+        \begin{itemize}
+          \item \textbf{Medal Tallies:} USA correctly ranks 1st in all-time golds (2,938).
+          \item \textbf{Athlete Records:} Michael Phelps correctly retrieved with 28 medals.
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% Slide 13: Entity Linking (LOD)
+\begin{frame}[fragile]{Linked Open Data (LOD) Integration}
+  We interlink OlyGraph with Wikidata using exact external IDs:
+  \begin{table}
+    \centering
+    \footnotesize
+    \begin{tabular}{lllc}
+      \toprule
+      Target Entity & Wikidata Property & Matching Method & Linked / Total \\
+      \midrule
+      NOCs & P984 (IOC code) & String match on code & 230 / 235 \\
+      Athletes & P8286 (Olympedia ID) & Direct ID extraction & 146 / 150* \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \scriptsize{*Sampled set for rate-limiting compliance; scale-free mapping exists for the full dataset.}
+  
+  \begin{block}{Wikidata owl:sameAs Query Example}
+    \begin{lstlisting}[language=SQL]
+SELECT ?athleteName ?wikidata WHERE {
+  ?athlete a oly:Athlete ; rdfs:label ?athleteName ; owl:sameAs ?wikidata .
+  FILTER(STRSTARTS(STR(?wikidata), "http://www.wikidata.org/"))
+}
+    \end{lstlisting}
+  \end{block}
+\end{frame}
+
+% Slide 14: SHACL shapes
+\begin{frame}{SHACL Validation}
+  To enforce data quality, the graph is validated against SHACL shape constraints:
+  \begin{itemize}
+    \item \textbf{Constraints defined:} Schema conformance, mandatory properties (e.g. Athlete sex, NOC code), and relation cardinality.
+    \item \textbf{Evaluation dataset:} A representative sample (`sample.nt` containing 79,884 triples).
+    \item \textbf{Result:} \texttt{conforms = True}, 0 validation violations.
+  \end{itemize}
+\end{frame}
+
+% Slide 15: KG Comparison Table
+\begin{frame}{KG Comparison: OlyGraph vs. wallscope}
+  We compared OlyGraph against the reference \textbf{wallscope olympics-rdf} graph:
+  \begin{table}
+    \centering
+    \scriptsize
+    \begin{tabular}{lccc}
+      \toprule
+      Metric & \textbf{OlyGraph} & wallscope & Zaveri Dimension \\
+      \midrule
+      Triples & \textbf{3,357,401} & 1,781,625 & Size \\
+      Distinct Entities & \textbf{504,128} & 406,700 & Size \\
+      Distinct Predicates & \textbf{37} & 16 & Richness \\
+      Avg Out-Degree & \textbf{6.66} & 4.38 & Detail density \\
+      \textbf{Typed-Subject Ratio} & \textbf{1.000} & 0.336 & Completeness \\
+      \textbf{owl:sameAs links} & \textbf{376} & 0 & Interlinking (LOD) \\
+      \bottomrule
+    \end{tabular}
+    \caption{KG structural and quality comparison.}
+  \end{table}
+  \begin{itemize}
+    \item \textbf{Density:} OlyGraph has ~1.9$\times$ the triples and higher average out-degree due to n-ary representation.
+    \item \textbf{Completeness:} 100\% of OlyGraph subjects have an explicit type (vs. 33.6\% in wallscope).
+  \end{itemize}
+\end{frame}
+
+% Slide 16: Fuseki Serving
+\begin{frame}{Fuseki \& Serving Architecture}
+  \begin{itemize}
+    \item \textbf{Database Engine:} Apache Jena Fuseki 6.1.0 using TDB2.
+    \item \textbf{Endpoint:} Local and public SPARQL execution interfaces.
+    \item \textbf{Public Deployment:} Hosted on Hugging Face Spaces using a custom Docker container (16GB RAM free tier).
+    \item \textbf{LOD Resolver:} Configured custom namespace resolution (\url{http://w3id.org/olympics/}).
+  \end{itemize}
+\end{frame}
+
+\section{KG-Enhanced RAG Framework}
+
+% Slide 17: RAG Framework
+\begin{frame}{KG-Enhanced RAG Framework}
+  \label{slide:rag_methods}
+  \centering
+  \begin{tikzpicture}[node distance=0.8cm, auto, scale=0.75, every node/.style={transform shape}]
+    \node (q) [box, fill=olyMuted!20, text=olyInk] {\textbf{User Query}};
+    
+    % Level 1: LLM only
+    \node (llm1) [box, right=of q, yshift=1.8cm] {\textbf{LLM-only}};
+    \node (ans1) [box, right=of llm1, fill=red!10, text=red!80!black] {Parametric Answer};
+    \draw [arrow] (q) |- (llm1);
+    \draw [arrow] (llm1) -- (ans1);
+    
+    % Level 2: Vector RAG
+    \uncover<2->{
+      \node (vec) [box, right=of q, yshift=0.6cm] {\textbf{Vector RAG}};
+      \node (db) [database, right=of vec, scale=0.7] {Embeddings};
+      \node (llm2) [box, right=of db] {\textbf{LLM}};
+      \draw [arrow] (q) |- (vec);
+      \draw [arrow] (vec) -- (db);
+      \draw [arrow] (db) -- (llm2);
+    }
+    
+    % Level 3: Subgraph
+    \uncover<3->{
+      \node (sub) [box, right=of q, yshift=-0.6cm] {\textbf{Subgraph RAG}};
+      \node (subkg) [box, right=of sub, fill=olyGold!20, text=olyNavy] {k-hop KG};
+      \node (llm3) [box, right=of subkg] {\textbf{LLM}};
+      \draw [arrow] (q) |- (sub);
+      \draw [arrow] (sub) -- (subkg);
+      \draw [arrow] (subkg) -- (llm3);
+    }
+    
+    % Level 4: Text-to-SPARQL
+    \uncover<4->{
+      \node (t2s) [box, right=of q, yshift=-1.8cm, fill=olyNavy, text=white] {\textbf{Text-to-SPARQL}};
+      \node (sparql) [box, right=of t2s, fill=olyGold!20, text=olyNavy] {SPARQL Query};
+      \node (endpoint) [database, right=of sparql, scale=0.7] {Fuseki};
+      \node (llm4) [box, right=of endpoint] {\textbf{LLM}};
+      \draw [arrow] (q) |- (t2s);
+      \draw [arrow] (t2s) -- (sparql);
+      \draw [arrow] (sparql) -- (endpoint);
+      \draw [arrow] (endpoint) -- (llm4);
+    }
+  \end{tikzpicture}
+  \vspace{0.2cm}
+  \begin{center}
+    \scriptsize{Interactive Figure: Click to view details. Overlays show step-by-step methods.}
+  \end{center}
+\end{frame}
+
+% Slide 18: Vector and Subgraph
+\begin{frame}{Vector-RAG \& Subgraph Extraction}
+  \begin{block}{Vector-RAG Method}
+    \begin{itemize}
+      \item \textbf{Pipeline:} Convert KG triples to text sentences $\rightarrow$ Embed using \texttt{all-MiniLM-L6-v2} $\rightarrow$ Insert into a vector store $\rightarrow$ Retrieve top-$k$ facts at query time.
+      \item \textbf{Failure Mode:} Surfaces relevant documents but cannot count or aggregate them.
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{Subgraph RAG Method}
+    \begin{itemize}
+      \item \textbf{Pipeline:} Extract named entities from query $\rightarrow$ Fetch their $2$-hop subgraph neighborhood from the SPARQL endpoint $\rightarrow$ Linearize facts as context for the LLM.
+      \item \textbf{Limitation:} Subject to context window limits; fails on global aggregations.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% Slide 19: Text-to-SPARQL
+\begin{frame}[fragile]{Text-to-SPARQL Pipeline}
+  The most performant pipeline utilizes the LLM as a SQL/SPARQL translator:
+  \begin{enumerate}
+    \item \textbf{Few-shot prompt:} Includes prefix declarations, ontology schema definitions, and 5 text-SPARQL pairs.
+    \item \textbf{Query generation:} LLM parses question and writes a SPARQL query.
+    \item \textbf{Execution:} Query runs against the Apache Jena Fuseki endpoint.
+    \item \textbf{Answer generation:} Raw results linearized and structured by the LLM into natural language.
+  \end{enumerate}
+  \begin{exampleblock}{SPARQL Executed for "How many golds has Usain Bolt won?"}
+    \begin{lstlisting}[language=SQL]
+SELECT (COUNT(?part) AS ?golds) WHERE {
+  ?ath rdfs:label "Usain Bolt" .
+  ?part oly:participationAthlete ?ath ; oly:wonMedal oly:GoldMedal .
+}
+    \end{lstlisting}
+  \end{exampleblock}
+\end{frame}
+
+\section{Experimental Evaluation}
+
+% Slide 20: Eval Setup
+\begin{frame}{Evaluation Setup}
+  \label{slide:rag_results}
+  \begin{itemize}
+    \item \textbf{Benchmark:} 100 questions (50 factual-obscure, 50 aggregation).
+    \item \textbf{Model tested:} \texttt{llama-3.1-8b-instant} (via Groq API).
+    \item \textbf{Grading:} Exact Match (EM) for numbers, LLM-as-a-judge (Llama-3.3-70B) for free text.
+    \item \textbf{Hardware:} Local benchmark runner with cached, resumable states in \texttt{eval\_cache.json}.
+  \end{itemize}
+\end{frame}
+
+% Slide 21: Headline Results
+\begin{frame}{Headline Evaluation Results}
+  \begin{table}
+    \centering
+    \small
+    \begin{tabular}{lccc}
+      \toprule
+      Method & Factual (Long Tail) & Aggregation (Counts) & Mean Latency (s) \\
+      \midrule
+      llm\_only & 0\% & 0\% & \textbf{0.6} \\
+      vector\_rag & 86\% & 0\% & 4.2 \\
+      subgraph & 76\% & 12\% & 19.2 \\
+      \textbf{text2sparql} & \textbf{100\%} & \textbf{66\%} & 26.3 \\
+      \bottomrule
+    \end{tabular}
+    \caption{Performance comparison on Llama-3.1-8B-instant (100 questions).}
+  \end{table}
+
+  \begin{block}{Key Performance Indicators (text2sparql)}
+    \begin{itemize}
+      \item \textbf{SPARQL Syntactic Validity:} 97\%
+      \item \textbf{Execution Success (returned $\ge 1$ row):} 91\%
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% Slide 22: Factual Analysis
+\begin{frame}{Factual QA Performance (Long-tail)}
+  \begin{block}{The "Long-Tail" Cliff}
+    \begin{itemize}
+      \item The closed-book model (\texttt{llm\_only}) scored \textbf{0\%} on factual lookup for obscure athletes.
+      \item The model lacks representation for these items in its parameters (parametric memory limit).
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{KG-Grounded Success}
+    \begin{itemize}
+      \item \textbf{text2sparql} achieved \textbf{100\%} accuracy by executing direct label lookups.
+      \item \textbf{vector\_rag} (86\%) and \textbf{subgraph} (76\%) performed strongly, showing that basic document retrieval resolves most factual gaps.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% Slide 23: Aggregation Analysis
+\begin{frame}{Aggregation \& Counting Performance}
+  \begin{block}{The Retrieval Wall}
+    \begin{itemize}
+      \item \textbf{vector\_rag} scored \textbf{0\%} on aggregation queries.
+      \item Reason: similarity search retrieves text chunks of a few athletes/medals, but cannot access all facts to compute a count.
+      \item \textbf{subgraph} (12\%) is similarly constrained by window size.
+    \end{itemize}
+  \end{block}
+
+  \begin{block}{Structured Query Dominance}
+    \begin{itemize}
+      \item \textbf{text2sparql} achieved \textbf{66\%} by generating \texttt{COUNT} and \texttt{SUM} statements executed directly in database memory.
+      \item Proves that KGs offer capabilities far beyond traditional RAG.
+    \end{itemize}
+  \end{block}
+\end{frame}
+
+% Slide 24: Model Size Analysis
+\begin{frame}{Model Size \& Hallucination Trade-offs}
+  We conducted a comparative run with \texttt{llama-3.3-70b-versatile}:
+  \begin{itemize}
+    \item \textbf{8B Model Behavior:} On the long-tail, the 8B model generally abstains ("I am unsure"), proxying low hallucination (0\%).
+    \item \textbf{70B Model Behavior:} The 70B model answers \textbf{confidently wrong} answers (28\% hallucination proxy).
+    \item \textbf{Text-to-SPARQL on 70B:} Solved 100\% of the sample questions, showing that KG grounding is critical to tame larger models.
+  \end{itemize}
+\end{frame}
+
+\section{Deployment \& FAIR Principles}
+
+% Slide 25: FAIR Principles
+\begin{frame}{FAIR Principles Alignment}
+  \label{slide:deploy}
+  \begin{description}
+    \item[Findable] Resolvable namespace managed through \url{http://w3id.org/olympics/}.
+    \item[Accessible] Public SPARQL endpoint on Hugging Face Spaces; static HTML docs on Vercel.
+    \item[Interoperable] Reuses standard ontologies (schema.org, FOAF, SKOS, W3C Time).
+    \item[Reusable] Code licensed under MIT, ontology and KG data under CC-BY-4.0.
+  \end{description}
+\end{frame}
+
+\section{Conclusion \& Future Work}
+
+% Slide 26: Conclusion
+\begin{frame}{Conclusions}
+  \begin{itemize}
+    \item \textbf{Logical Grounding works:} Grounding LLMs in a Knowledge Graph eliminates factual hallucinations and resolves long-tail data queries.
+    \item \textbf{Structured Retrieval is essential:} Vector-RAG is insufficient for analytical, group-by, or count questions; Text-to-SPARQL is a robust alternative.
+    \item \textbf{Quality Ontology is a multiplier:} Rich disjointness and domain/range definitions enable structured validation and high-quality SPARQL generation.
+  \end{itemize}
+\end{frame}
+
+% Slide 27: Future Work
+\begin{frame}{Future Work}
+  \begin{itemize}
+    \item \textbf{Hybrid RAG:} Design unified retrievers that run SPARQL for aggregate queries and Vector search for semantic queries.
+    \item \textbf{Multi-model evaluations:} Test other leading models (Claude 3.5, GPT-4o) on the complete 200-question benchmark.
+    \item \textbf{Temporal \& Multi-hop:} Further develop RAG pipelines to handle complex multi-step queries.
+  \end{itemize}
+  
+  \vspace{0.6cm}
+  \centering
+  \textbf{Thank you! Questions?}
+\end{frame}
+
+\end{document}
