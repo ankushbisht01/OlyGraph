@@ -65,6 +65,7 @@ def main(argv: list[str]) -> int:
     llm = LLM(model=args.model)
     kg = KG()
     model = llm.model
+    report = ROOT / "paper" / f"eval_results_{re.sub(r'[^a-z0-9.]+', '-', model.lower())}.md"
     print(f"[{llm!r}  endpoint={kg.endpoint}]  methods={methods}")
 
     bench = json.loads(BENCH.read_text())
@@ -75,6 +76,12 @@ def main(argv: list[str]) -> int:
             if seen[q["category"]] < args.limit:
                 kept.append(q); seen[q["category"]] += 1
         bench = kept
+    # interleave categories (round-robin) so a rate-limited partial run still covers all of them
+    from itertools import zip_longest
+    buckets = defaultdict(list)
+    for q in bench:
+        buckets[q["category"]].append(q)
+    bench = [q for grp in zip_longest(*buckets.values()) for q in grp if q]
     print(f"{len(bench)} questions")
 
     instances = {m: METHODS[m](llm=llm, kg=kg) for m in methods}
@@ -165,8 +172,8 @@ def main(argv: list[str]) -> int:
               f"{halluc[0]}/{halluc[1]} ({pct(*reversed([halluc[1], halluc[0]]))})",
               "- **Mean latency (s)** — " + ", ".join(
                   f"{m}: {sum(lat[m])/len(lat[m]):.1f}" for m in methods if lat[m])]
-    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    REPORT.with_suffix(".json").write_text(json.dumps(
+    report.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    report.with_suffix(".json").write_text(json.dumps(
         {"model": model, "n": len(bench),
          "accuracy": {m: {c: acc[m][c] for c in cats} for m in methods}}, indent=2))
 
@@ -174,7 +181,7 @@ def main(argv: list[str]) -> int:
     for m in methods:
         tot = [sum(acc[m][c][0] for c in cats), sum(acc[m][c][1] for c in cats)]
         print(f"  {m:<12} {tot[0]}/{tot[1]} ({pct(*tot)})")
-    print(f"Wrote {REPORT.relative_to(ROOT)}")
+    print(f"Wrote {report.relative_to(ROOT)}")
     return 0
 
 
