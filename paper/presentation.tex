@@ -97,30 +97,45 @@
 \begin{frame}{OlyGraph System Architecture}
   \label{slide:architecture}
   \centering
-  \begin{tikzpicture}[node distance=1.2cm, auto, scale=0.8, every node/.style={transform shape}]
-    % Nodes
-    \node (raw) [box, fill=olyMuted!20, text=olyInk] {\hyperlink{slide:kg_const}{\textbf{Raw CSVs}}};
-    \node (etl) [box, right=of raw] {\hyperlink{slide:kg_const}{\textbf{ETL (rdflib)}}};
-    \node (kg) [database, right=of etl] {\hyperlink{slide:kg_scale}{\textbf{Fuseki KG}}};
-    \node (rag) [box, below=of kg, fill=olyGold, text=olyInk] {\hyperlink{slide:rag_methods}{\textbf{RAG Interface}}};
-    \node (user) [box, left=of rag, fill=olyMuted, text=white] {\hyperlink{slide:rag_results}{\textbf{User Query}}};
-    \node (wd) [box, above=of etl, fill=purple!10, text=purple!80!black] {\hyperlink{slide:kg_scale}{\textbf{Wikidata}}};
-    \node (ont) [box, below=of etl, fill=olyGold!20, text=olyNavy] {\hyperlink{slide:ontology}{\textbf{Ontology}}};
-    
-    % Connections
-    \draw [arrow] (raw) -- (etl);
-    \draw [arrow] (etl) -- node[above, scale=0.8] {RDF/SHACL} (kg);
-    \draw [arrow] (kg) -- (rag);
-    \draw [arrow] (user) -- (rag);
-    \draw [arrow] (rag) -- (user);
-    \draw [arrow, <->] (etl) -- node[right, scale=0.8] {sameAs} (wd);
-    \draw [arrow, dashed] (ont) -- (etl);
-    \draw [arrow, dashed] (ont) -| (kg);
+  \begin{tikzpicture}[node distance=1.5cm and 1.7cm, scale=0.9,
+                      every node/.style={transform shape}, align=center]
+    % --- main pipeline: build -> serve -> consume ---
+    \node (raw) [box, fill=olyMuted!25, text=olyInk]
+      {\hyperlink{slide:kg_const}{\textbf{Raw CSVs}}};
+    \node (etl) [box, right=of raw]
+      {\hyperlink{slide:kg_const}{\textbf{ETL}}\\\scriptsize rdflib};
+    \node (kg)  [database, right=of etl, minimum width=1.3cm, minimum height=1.7cm]
+      {\hyperlink{slide:kg_scale}{\textbf{Fuseki}}\\\textbf{KG}};
+    \node (rag) [box, fill=olyGold, text=olyInk, right=of kg]
+      {\hyperlink{slide:rag_methods}{\textbf{RAG}}\\\scriptsize 4 methods};
+    % --- top satellites ---
+    \node (wd)  [box, fill=purple!12, text=purple!75!black, above=1.1cm of etl]
+      {\hyperlink{slide:kg_scale}{\textbf{Wikidata}}};
+    \node (dep) [box, fill=green!45!black, text=white, above=1.1cm of kg]
+      {\textbf{Deployment}\\\scriptsize Vercel\,+\,HF};
+    % --- bottom satellites ---
+    \node (ont) [box, fill=olyGold!22, text=olyNavy, below=1.25cm of etl]
+      {\hyperlink{slide:ontology}{\textbf{Ontology}}\\\scriptsize OWL\,+\,SHACL};
+    \node (eval)[box, fill=olyMuted!30, text=olyInk, below=1.25cm of kg]
+      {\hyperlink{slide:rag_results}{\textbf{Evaluation}}\\\scriptsize 200-q benchmark};
+    \node (user)[box, fill=olyNavy, text=white, below=1.25cm of rag]
+      {\textbf{User}\\\scriptsize question};
+    % --- connections ---
+    \draw[arrow] (raw) -- (etl);
+    \draw[arrow] (etl) -- node[above, scale=0.8] {RDF} (kg);
+    \draw[arrow] (kg)  -- (rag);
+    \draw[arrow, <->, purple!70!black] (etl) -- node[left, scale=0.8] {sameAs} (wd);
+    \draw[arrow, dashed, green!45!black] (dep) -- node[right, scale=0.72] {serves} (kg);
+    \draw[arrow, dashed, olyGold!85!black] (ont) -- node[left, scale=0.72] {governs} (etl);
+    \draw[arrow, dashed, olyGold!85!black] (ont) -- (kg);
+    \draw[arrow, <->] (user) -- node[right, scale=0.78] {Q\,/\,A} (rag);
+    \draw[arrow, dashed, olyMuted!90!black] (eval) -- node[left, scale=0.72] {runs} (rag);
   \end{tikzpicture}
-  \vspace{0.2cm}
-  \begin{center}
-    \scriptsize{Interactive Figure: Click on nodes to jump to detailed sections.}
-  \end{center}
+
+  \vspace{0.25cm}
+  {\footnotesize Olympedia CSV $\rightarrow$ ETL $\rightarrow$ a \textbf{3.36M-triple} KG (Fuseki),
+   governed by the ontology and linked to Wikidata, serving four RAG methods.}\\
+  {\scriptsize\itshape Click any node to jump to its section.}
 \end{frame}
 
 \section{Ontology Design \& Quality}
